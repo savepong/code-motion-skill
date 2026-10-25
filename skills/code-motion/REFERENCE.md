@@ -22,10 +22,13 @@ current when written; use what the repo already pins if it has them.
   src/videos/<id>/score.js   # window.VIDEOS[id].score = (k) => ...
   src/videos/<id>/narration.json # optional: voiceover text per beat
   src/lib/                   # helper library + sound kit, copied from the style prompt
+  src/style/                 # style projection engines (voxel.js, manga.js, blueprint.js)
   prompts/<style>.md         # style prompt, verbatim
   public/fonts/              # self-hosted fonts + fonts.css
   public/logo.svg            # optional
-  public/<id>-voice.mp3      # optional voiceover audio (build output)
+  public/<id>-voice.mp3      # optional voiceover audio (build output, gitignored)
+  public/<id>.wav            # synthesized audio score (build output, gitignored)
+  out/<id>.mp4               # rendered MP4 video (build output, gitignored)
 ```
 
 ## package.json
@@ -74,10 +77,14 @@ current when written; use what the repo already pins if it has them.
 ## .gitignore
 
 ```text
-out/
-public/*.wav
-public/*.mp3
 node_modules/
+out/
+*.mp4
+*.wav
+*.mp3
+*.webm
+*.mov
+.remotion/
 .env
 .env.*
 ```
@@ -90,7 +97,7 @@ prompt, as in `examples/tutorial`). Then a fresh clone cannot build until someon
 again from `prompts/<style>.md`: say so in the video app's README, and list that step under
 Re-render. If the style's licence allows it, committing them is simpler.
 
-`msedge-tts` and the `voiceover` script are only needed for narration; leave them out otherwise.
+`msedge-tts` and ElevenLabs support in the `voiceover` script are only needed for narration; leave them out otherwise. All generated media outputs (`out/`, `public/*.wav`, `public/*.mp3`) are build artifacts and excluded from git.
 
 ## src/index.ts
 
@@ -104,7 +111,7 @@ registerRoot(Root)
 ## src/config.ts
 
 ```ts
-export const FPS = 30 // default; a video can set its own fps (e.g. 60 for smooth motion)
+export const FPS = 60 // default (60 fps for smooth, high-fidelity motion)
 export const WIDTH = 1280
 export const HEIGHT = 720
 export const SAMPLE_RATE = 48000
@@ -132,12 +139,23 @@ declare global {
   interface Window {
     VIDEOS: Record<
       string,
-      { draw: Draw; duration: number; score: unknown; width?: number; height?: number; fps?: number; voice?: string }
+      {
+        draw: Draw
+        duration: number
+        score?: unknown
+        width?: number
+        height?: number
+        fps?: number
+        voice?: string
+        music?: string
+        images?: string[]
+      }
     >
     SOUND: {
       renderOffline: (score: unknown, duration: number, sampleRate: number, opts: object) => Promise<OfflineResult>
     }
     LOGO: HTMLImageElement | null
+    LOADED_IMAGES: Record<string, HTMLImageElement>
   }
 }
 
@@ -364,10 +382,11 @@ drawFurniture(ctx, W, H, t) // fixed logo, progress bar, captions: screen coordi
 
 ## Frame rate
 
-`config.ts` FPS (30) is the default. Set `fps: 60` in a video's registration for smoother motion;
-`draw` still gets `t` in seconds, so nothing else changes. 60 fps doubles render time and roughly
-doubles file size. Make film grain, flicker or other per-frame noise step on a fixed clock (for
-example `Math.floor(t * 24)`) so it looks the same at any frame rate.
+`config.ts` FPS (60) is the default, providing smooth motion across all videos.
+`draw` still gets `t` in seconds, so nothing else changes. A video can override `fps: 30` in its
+registration for smaller file sizes or faster rendering. Make film grain, flicker or other per-frame
+noise step on a fixed clock (for example `Math.floor(t * 24)`) so it looks the same at any frame rate.
+
 
 ## scripts/render.ts
 
