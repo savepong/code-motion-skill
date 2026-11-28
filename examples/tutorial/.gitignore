@@ -1,10 +1,25 @@
 node_modules/
 out/
+.env
+*.env
+.env.*
+.DS_Store
+.remotion/
+*.token.json
+.youtube-token.json
+client_secrets.json
+
+# Generated media assets (never commit rendered audio or video)
+*.wav
+*.mp3
+*.mp4
+*.webm
+*.mov
 public/*.wav
 public/*.mp3
-# Third-party style files: copy them from the Style Atlas prompt, do not commit them
-prompts/
-src/lib/
-src/style/
-.env
-.env.*
+public/*.mp4
+
+# Local project assets and symlinks in public (kept in root projects/)
+public/*.html
+public/images/*
+!public/images/logos/

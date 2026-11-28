@@ -5,7 +5,7 @@
   window.VIDEOS.tutorial.score = (k0) => {
     // start every sound a quarter sample past the 48 kHz grid (Chrome spikes sources that land exactly on it)
     const sn = (t) => (Math.round(t * 48000) + 0.25) / 48000
-    const base = { ...k0, play: (n, t, o) => k0.play(n, sn(t), o), tone: (t, o) => k0.tone(sn(t), o), noise: (t, o) => k0.noise(sn(t), o) }
+    const base = { ...k0, play: (n, t, o) => k0.play(n, sn(t), o), tone: (t, o) => k0.tone(sn(t), o), noise: (t, o) => k0.noise(sn(t), o), hz: (n) => k0.hz(n) }
     // play the following sounds in a page's local time
     let k
     const page = ({ offset }) => { k = { ...base, play: (n, t, o) => base.play(n, t + offset, o), tone: (t, o) => base.tone(t + offset, o), noise: (t, o) => base.noise(t + offset, o) } }
@@ -114,7 +114,7 @@
         const t = f / 12, u = Math.min(1, (t - 16.3) / 2.7), sp = 6 * u * (1 - u)
         if ((sp > 0.6 || f % 2 === 0) && t - lastT >= 1 / 12 - 1e-6) { tick(t, 1900 + u * 700, 0.7 + 0.3 * Math.min(1, sp), pan(990)); lastT = t }
       } }
-    k.play('impact', 19.0, { gain: 1.25, pan: pan(990) }) // 840 frames: the big hit
+    k.play('impact', 19.0, { gain: 1.25, pan: pan(990) }) // frame counter locks: the big hit
     k.play('stamp', 19.0, { gain: 0.5, pan: pan(990) })
     slam(on(19.9), 0.8, pan(640))
     k.play('pop', on(20.1), { f: 260, gain: 0.8, pan: pan(190) }) // MP4 file

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-28T09:06:22.989Z",
+        "reason": "pre-existing Product Launch Reveal style fixture from AI Style Atlas required by launch/visuals.js"
+      }
+    ]
+  }
+}
