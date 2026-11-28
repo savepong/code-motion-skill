@@ -14,7 +14,7 @@ No video editor: every frame is a pure function of time, all sound is synthesize
 lives in git as code, so you can review it in a PR and re-render it at any time.
 
 Works with any coding agent that can read files and run shell commands: Claude Code, Codex,
-Cursor, OpenCode, and others. The skill is plain Markdown plus Bun commands.
+Cursor, OpenCode, Antigravity, and others. The skill is plain Markdown plus Bun commands.
 
 ---
 
@@ -27,26 +27,39 @@ code-motion-skill/
 │       ├── SKILL.md                 # Agent skill instructions & workflow gates
 │       └── REFERENCE.md             # Technical reference (Remotion shell, Web Audio, voiceover APIs)
 ├── prompts/
-│   ├── voxel-diorama.md             # Voxel Diorama (Dimensional) reference prompt & audio kit
+│   ├── voxel-diorama.md             # Voxel Diorama (Dimensional) prompt template
+│   ├── vintage-lithograph.md        # Vintage Lithograph prompt template
 │   ├── voiceover-video-prompts.md   # Copy-paste prompts for narrated videos
 │   ├── suno-music-video-prompt.md   # AI music video prompt templates
 │   └── claude-desktop-prompt.md     # Instructions for Claude Desktop & chat prompts
 ├── docs/
 │   ├── music-video-guide.md         # Guide for code-motion music videos
-│   └── music-video-guide.th.md      # Thai edition
+│   ├── music-video-guide.th.md      # Thai edition
+│   └── social-syndication-guide.md  # YouTube Shorts & Instagram Reels upload guide
+├── projects/                        # Local gitignored user video projects (README tracked)
 └── examples/tutorial/               # Full Remotion video project
     ├── package.json
     ├── scripts/
     │   ├── render.ts                # bun run render <id> (--audio for WAV only)
     │   ├── stills.ts                # bun run stills <id> <t1> <t2>...
-    │   └── voiceover.ts             # bun run voiceover <id> (Edge TTS / ElevenLabs)
+    │   ├── voiceover.ts             # bun run voiceover <id> (Edge TTS / ElevenLabs)
+    │   ├── inkbox.ts                # Safe-margin ink bounding-box check on stills
+    │   ├── verify.ts                # bun run verify [<id>] (tsc, tests, fonts, stills, audio)
+    │   ├── setup-style.ts           # Extract helpers from a style prompt markdown
+    │   ├── render-svgs.ts           # Rasterize SVG brand logos to PNG
+    │   ├── upload-youtube.ts        # YouTube Data API v3 uploader/scheduler
+    │   ├── upload-instagram.ts      # Meta Graph API Reels uploader/scheduler
+    │   ├── schedule-social.ts       # Multi-platform social syndication CLI
+    │   ├── project-paths.ts         # Shared project resolution & asset sync helpers
+    │   └── social-utils.ts          # Shared CLI arg parser, env & social config loader
     ├── src/
     │   ├── lib/                     # Core math, noise & Web Audio kit (harness.js, sound.js)
-    │   ├── style/                   # Style engines (voxel.js, manga.js, blueprint.js)
+    │   ├── style/                   # Style engines (voxel.js, manga.js, blueprint.js, music-video.js)
     │   ├── videos/                  # Canonical repo examples (tutorial, launch)
     │   ├── Root.tsx
     │   ├── VideoCanvas.tsx
     │   └── config.ts
+    ├── tests/                       # Bun unit tests for timing, math, audio, CLI & inkbox
     └── public/                      # Self-hosted OFL fonts, fonts.css & logos
 ```
 
@@ -143,8 +156,9 @@ bun run render tutorial --audio
 bun run render tutorial         # Output: out/tutorial.mp4
 bun run render tutorial-vertical # Output: out/tutorial-vertical.mp4
 
-# 4. Extract Test Stills
+# 4. Extract Test Stills & Verify
 bun run stills tutorial 0 5 12 20 28 34
+bun run verify tutorial
 ```
 
 

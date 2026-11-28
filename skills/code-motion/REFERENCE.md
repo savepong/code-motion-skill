@@ -41,7 +41,11 @@ current when written; use what the repo already pins if it has them.
     "studio": "remotion studio src/index.ts",
     "render": "bun scripts/render.ts",
     "stills": "bun scripts/stills.ts",
-    "voiceover": "bun scripts/voiceover.ts"
+    "voiceover": "bun scripts/voiceover.ts",
+    "inkbox": "bun scripts/inkbox.ts",
+    "typecheck": "bunx tsc --noEmit",
+    "test": "bun test",
+    "verify": "bun scripts/verify.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.530",
@@ -392,52 +396,58 @@ noise step on a fixed clock (for example `Math.floor(t * 24)`) so it looks the s
 
 ```ts
 // bun run render <id>: renders the score to public/<id>.wav, then the video to out/<id>.mp4.
-import { mkdirSync, writeFileSync } from "node:fs"
+import { mkdirSync, unlinkSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { bundle } from "@remotion/bundler"
-import { renderMedia, selectComposition } from "@remotion/renderer"
+import { ensureBrowser, openBrowser, renderMedia, selectComposition } from "@remotion/renderer"
 
-const id = process.argv[2]
-if (!id) throw new Error("Usage: bun run render <id>")
+const args = process.argv.slice(2)
+const id = args.find((a) => !a.startsWith("-"))
+if (!id) throw new Error("Usage: bun run render <id> [--audio]")
+const audioOnly = args.includes("--audio")
 
 const root = join(import.meta.dir, "..")
 const entryPoint = join(root, "src/index.ts")
 // A pen-heavy score can take longer than the default 28 s to render offline.
 const timeoutInMilliseconds = 10 * 60 * 1000
 
-const audio = await selectComposition({
-  serveUrl: await bundle({ entryPoint }),
-  id: `${id}-audio`,
-  timeoutInMilliseconds,
-})
-const { pcm, sampleRate } = audio.props as { pcm: string; sampleRate: number }
-const data = Buffer.from(pcm, "base64")
-const header = Buffer.alloc(44)
-header.write("RIFF", 0)
-header.writeUInt32LE(36 + data.length, 4)
-header.write("WAVEfmt ", 8)
-header.writeUInt32LE(16, 16)
-header.writeUInt16LE(1, 20) // PCM
-header.writeUInt16LE(2, 22) // stereo
-header.writeUInt32LE(sampleRate, 24)
-header.writeUInt32LE(sampleRate * 4, 28)
-header.writeUInt16LE(4, 32)
-header.writeUInt16LE(16, 34)
-header.write("data", 36)
-header.writeUInt32LE(data.length, 40)
-writeFileSync(join(root, `public/${id}.wav`), Buffer.concat([header, data]))
-if (process.argv.includes("--audio")) {
-  console.log(`Wrote public/${id}.wav`)
-  process.exit(0)
-}
+await ensureBrowser()
+const puppeteerInstance = await openBrowser("chrome")
+try {
+  // symlinkPublicDir keeps public/ live in the throwaway bundle so public/<id>.wav needs no re-bundle.
+  const serveUrl = await bundle({ entryPoint, symlinkPublicDir: true })
+  const audio = await selectComposition({ serveUrl, id: `${id}-audio`, puppeteerInstance, timeoutInMilliseconds })
+  const { pcm, sampleRate } = audio.props as { pcm: string; sampleRate: number }
+  const data = Buffer.from(pcm, "base64")
+  const header = Buffer.alloc(44)
+  header.write("RIFF", 0)
+  header.writeUInt32LE(36 + data.length, 4)
+  header.write("WAVEfmt ", 8)
+  header.writeUInt32LE(16, 16)
+  header.writeUInt16LE(1, 20) // PCM
+  header.writeUInt16LE(2, 22) // stereo
+  header.writeUInt32LE(sampleRate, 24)
+  header.writeUInt32LE(sampleRate * 4, 28)
+  header.writeUInt16LE(4, 32)
+  header.writeUInt16LE(16, 34)
+  header.write("data", 36)
+  header.writeUInt32LE(data.length, 40)
+  const wav = join(root, `public/${id}.wav`)
+  try { unlinkSync(wav) } catch {}
+  writeFileSync(wav, Buffer.concat([header, data]))
+  if (audioOnly) {
+    console.log(`Wrote public/${id}.wav`)
+    process.exit(0)
+  }
 
-// Bundle again so the new WAV is in the served public folder.
-const serveUrl = await bundle({ entryPoint })
-const composition = await selectComposition({ serveUrl, id, timeoutInMilliseconds })
-mkdirSync(join(root, "out"), { recursive: true })
-const outputLocation = join(root, `out/${id}.mp4`)
-await renderMedia({ serveUrl, composition, codec: "h264", outputLocation, timeoutInMilliseconds })
-console.log(`Wrote public/${id}.wav and ${outputLocation}`)
+  const composition = await selectComposition({ serveUrl, id, puppeteerInstance, timeoutInMilliseconds })
+  mkdirSync(join(root, "out"), { recursive: true })
+  const outputLocation = join(root, `out/${id}.mp4`)
+  await renderMedia({ serveUrl, composition, codec: "h264", outputLocation, puppeteerInstance, timeoutInMilliseconds })
+  console.log(`Wrote public/${id}.wav and ${outputLocation}`)
+} finally {
+  await puppeteerInstance.close({ silent: false })
+}
 ```
 
 This assumes the sound kit returns interleaved stereo (`inter`). If it returns mono, set channels
@@ -445,26 +455,38 @@ to 1 and the byte rate and block align to `sampleRate * 2` and `2`.
 
 ## scripts/stills.ts
 
-Bundles once and renders many frames, much faster than one `remotion still` call per frame.
+Bundles once and reuses a single headless browser across all timestamps, much faster than one `remotion still` call per frame.
 
 ```ts
 // bun run stills <id> <t1> <t2> ...: one PNG per time (seconds), for storyboards and checks.
+import { mkdirSync } from "node:fs"
 import { join } from "node:path"
 import { bundle } from "@remotion/bundler"
-import { renderStill, selectComposition } from "@remotion/renderer"
+import { ensureBrowser, openBrowser, renderStill, selectComposition } from "@remotion/renderer"
 
-const [id, ...times] = process.argv.slice(2)
-if (!id || times.length === 0) throw new Error("Usage: bun run stills <id> <t1> <t2> ...")
+const [id, ...rawTimes] = process.argv.slice(2).filter((a) => !a.startsWith("-"))
+const times = rawTimes.map((t) => ({ label: t, sec: Number(t) }))
+if (!id || times.length === 0 || times.some((t) => Number.isNaN(t.sec) || t.sec < 0)) {
+  throw new Error("Usage: bun run stills <id> <t1> <t2> ...")
+}
 
 const root = join(import.meta.dir, "..")
+mkdirSync(join(root, "out"), { recursive: true })
 const inputProps = { id, withAudio: false }
 const timeoutInMilliseconds = 10 * 60 * 1000 // the default 28 s is too short for heavy scenes
-const serveUrl = await bundle({ entryPoint: join(root, "src/index.ts") })
-const composition = await selectComposition({ serveUrl, id, inputProps, timeoutInMilliseconds })
-for (const t of times) {
-  const frame = Math.min(composition.durationInFrames - 1, Math.round(Number(t) * composition.fps))
-  await renderStill({ serveUrl, composition, frame, output: join(root, `out/${id}-${t}.png`), inputProps, timeoutInMilliseconds })
-  console.log(`out/${id}-${t}.png`)
+const serveUrl = await bundle({ entryPoint: join(root, "src/index.ts"), symlinkPublicDir: true })
+await ensureBrowser()
+const puppeteerInstance = await openBrowser("chrome")
+try {
+  const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance, timeoutInMilliseconds })
+  for (const t of times) {
+    const frame = Math.min(composition.durationInFrames - 1, Math.round(t.sec * composition.fps))
+    const output = join(root, `out/${id}-${t.label}.png`)
+    await renderStill({ serveUrl, composition, frame, output, inputProps, puppeteerInstance, timeoutInMilliseconds })
+    console.log(output)
+  }
+} finally {
+  await puppeteerInstance.close({ silent: false })
 }
 ```
 
@@ -672,6 +694,8 @@ ElevenLabs limits:
 
 ### scripts/voiceover.ts
 
+`examples/tutorial/scripts/voiceover.ts` adds content-hash beat caching (`--force` to regenerate all beats), optional `--captions` WordBoundary JSON output, and concrete file copies into `public/` alongside `projects/<id>/` resolution. Minimal single-project version:
+
 ```ts
 // bun run voiceover <id>: one TTS clip per beat, each placed at its beat start, mixed into
 // public/<id>-voice.mp3 trimmed to the video length. Narration can't drift or run past the end.
@@ -739,16 +763,18 @@ async function edgeClip(text: string, out: string) {
       // msedge-tts 2.1.0 raises "Expected 101 status code" from a WebSocket error event that
       // no stream listener sees, so catch it as an uncaught exception while the clip is pending.
       await new Promise<void>((resolve, reject) => {
-        process.once("uncaughtException", reject)
+        const onUncaught = (err: Error) => reject(err)
+        process.once("uncaughtException", onUncaught)
+        const cleanup = () => {
+          process.off("uncaughtException", onUncaught)
+          tts.close?.()
+        }
         audioStream.pipe(file)
-        file.on("finish", () => resolve())
-        file.on("error", reject)
-        audioStream.on("error", reject)
-      }).finally(() => {
-        process.removeAllListeners("uncaughtException")
-        tts.close?.()
+        file.on("finish", () => { cleanup(); resolve() })
+        file.on("error", (err) => { cleanup(); reject(err) })
+        audioStream.on("error", (err) => { cleanup(); reject(err) })
       })
-      if (probe(out) > 0.5) return
+      if (probe(out) > 0.35) return
       throw new Error("empty clip")
     } catch (err) {
       if (attempt === 4) throw err

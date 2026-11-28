@@ -6,7 +6,8 @@ import { VIDEOS } from "./videos"
 const renderScore = async (id: string) => {
   const video = VIDEOS[id]!
   if (!video.score) return { pcm: "", sampleRate: SAMPLE_RATE }
-  const r = await window.SOUND.renderOffline(video.score, video.duration, SAMPLE_RATE, {})
+  // With narration, voiceover mode drops ambient beds/music and ducks minor SFX.
+  const r = await window.SOUND.renderOffline(video.score, video.duration, SAMPLE_RATE, { voiceover: !!video.voice })
   const norm = r.peak > 0.98 ? 0.98 / r.peak : 1
   const pcm = new Int16Array(r.inter.length)
   for (let i = 0; i < pcm.length; i++) pcm[i] = Math.max(-1, Math.min(1, r.inter[i]! * norm)) * 32767

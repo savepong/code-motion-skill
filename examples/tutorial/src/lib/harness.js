@@ -78,16 +78,24 @@
     }
     ctx.putImageData(img, 0, 0);
   };
-  // Paper-ish texture tile: fills with base color + fibrous noise (cheap; drawn into ctx).
+  // Paper-ish texture tile: fills with base color + fibrous noise (cached per dimensions/seed).
+  const PAPER_CACHE = new Map();
   H.paper = function (ctx, W, Hh, base = '#f3ecdc', seed = 3, strength = 0.06) {
-    ctx.save(); ctx.fillStyle = base; ctx.fillRect(0, 0, W, Hh);
-    const nz = H.makeNoise(seed), cell = 4, [br, bg, bb] = H.hex(base);
-    for (let y = 0; y < Hh; y += cell) for (let x = 0; x < W; x += cell) {
-      const v = nz.fbm2(x * 0.01, y * 0.01, 3) * 0.6 + nz.n2(x * 0.15, y * 0.04) * 0.4;
-      const s = 1 + v * strength * 2;
-      ctx.fillStyle = `rgb(${br * s | 0},${bg * s | 0},${bb * s | 0})`; ctx.fillRect(x, y, cell, cell);
+    const key = `${W}x${Hh}|${base}|${seed}|${strength}`;
+    let tile = PAPER_CACHE.get(key);
+    if (!tile) {
+      tile = H.layer(W, Hh);
+      const tc = tile.getContext('2d');
+      tc.fillStyle = base; tc.fillRect(0, 0, W, Hh);
+      const nz = H.makeNoise(seed), cell = 4, [br, bg, bb] = H.hex(base);
+      for (let y = 0; y < Hh; y += cell) for (let x = 0; x < W; x += cell) {
+        const v = nz.fbm2(x * 0.01, y * 0.01, 3) * 0.6 + nz.n2(x * 0.15, y * 0.04) * 0.4;
+        const s = 1 + v * strength * 2;
+        tc.fillStyle = `rgb(${br * s | 0},${bg * s | 0},${bb * s | 0})`; tc.fillRect(x, y, cell, cell);
+      }
+      PAPER_CACHE.set(key, tile);
     }
-    ctx.restore();
+    ctx.save(); ctx.drawImage(tile, 0, 0); ctx.restore();
   };
   // Vignette
   H.vignette = function (ctx, W, Hh, strength = 0.5, color = '0,0,0') {

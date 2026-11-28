@@ -235,10 +235,10 @@
     x.save(); poly(x, top); x.clip()
     g = x.createLinearGradient(0, minY, 0, maxY)
     g.addColorStop(0, `rgba(255,255,255,${0.16 * L.key})`); g.addColorStop(0.35, `rgba(255,255,255,${0.035 * L.key})`); g.addColorStop(1, 'rgba(255,255,255,0)')
-    x.fillStyle = g; x.fillRect(0, minY, 1280, maxY - minY)
+    x.fillStyle = g; x.fillRect(0, minY, BASE_W, maxY - minY)
     { const A = P(-1.1, yT, 0.6), Bq = P(0.6, yT, -1.1); const sg = x.createLinearGradient(A[0], A[1], Bq[0], Bq[1])
       sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.3, 'rgba(255,255,255,0)'); sg.addColorStop(0.46, `rgba(255,255,255,${0.11 * L.key})`); sg.addColorStop(0.5, `rgba(255,255,255,${0.05 * L.key})`); sg.addColorStop(0.66, 'rgba(255,255,255,0)'); sg.addColorStop(1, 'rgba(255,255,255,0)')
-      x.fillStyle = sg; x.fillRect(0, minY, 1280, maxY - minY) }
+      x.fillStyle = sg; x.fillRect(0, minY, BASE_W, maxY - minY) }
     const die = DIE.map((p) => P(p[0], yT, p[1]))
     poly(x, die); x.fillStyle = 'rgba(4,5,8,0.92)'; x.fill()
     x.lineWidth = 0.6; x.strokeStyle = `rgba(150,160,200,${0.06 + 0.05 * L.act})`; x.beginPath()
@@ -250,7 +250,7 @@
       g = x.createLinearGradient(A[0], A[1], Bq[0], Bq[1])
       const st = (o, a) => { const q = u + o; if (q > 0 && q < 1) g.addColorStop(q, `rgba(255,255,255,${a})`) }
       g.addColorStop(0, 'rgba(255,255,255,0)'); st(-0.16, 0); st(-0.05, 0.08); st(0, 0.42 * L.key); st(0.02, 0.18); st(0.1, 0); g.addColorStop(1, 'rgba(255,255,255,0)')
-      x.fillStyle = g; x.fillRect(0, 0, 1280, 720)
+      x.fillStyle = g; x.fillRect(0, 0, BASE_W, BASE_H)
     }
     x.restore()
     if (L.ring > 0.01) {

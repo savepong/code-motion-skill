@@ -21,26 +21,39 @@ code-motion-skill/
 │       ├── SKILL.md                 # คำสั่งหลักของสกิลและเกณฑ์การทำงาน
 │       └── REFERENCE.md             # เอกสารอ้างอิงทางเทคนิค (Remotion shell, Web Audio, ระบบเสียงบรรยาย)
 ├── prompts/
-│   ├── voxel-diorama.md             # สไตล์พรอมต์ Voxel Diorama (Dimensional) และชุดคำสั่งเสียง
+│   ├── voxel-diorama.md             # เทมเพลตพรอมต์ Voxel Diorama (Dimensional)
+│   ├── vintage-lithograph.md        # เทมเพลตพรอมต์ Vintage Lithograph
 │   ├── voiceover-video-prompts.md   # ตัวอย่างพรอมต์สั่งทำวิดีโอพร้อมเสียงบรรยาย
 │   ├── suno-music-video-prompt.md   # พรอมต์สร้างมิวสิควิดีโอเพลง AI Suno
 │   └── claude-desktop-prompt.md     # คำสั่งสำหรับ Claude Desktop และแชต AI
 ├── docs/
 │   ├── music-video-guide.md         # คู่มือการสร้างมิวสิควิดีโอด้วย code-motion
-│   └── music-video-guide.th.md      # ฉบับภาษาไทย
+│   ├── music-video-guide.th.md      # ฉบับภาษาไทย
+│   └── social-syndication-guide.md  # คู่มืออัปโหลด/ตั้งเวลา YouTube Shorts และ IG Reels
+├── projects/                        # โปรเจกต์วิดีโอส่วนตัว (ไม่ถูกบันทึกลง Git)
 └── examples/tutorial/               # โปรเจกต์ตัวอย่างมาตรฐาน (Canonical Examples)
     ├── package.json
     ├── scripts/
     │   ├── render.ts                # สั่งเรนเดอร์ MP4 และ WAV
     │   ├── stills.ts                # สกัดภาพนิ่ง PNG ตามช่วงเวลา
-    │   └── voiceover.ts             # สังเคราะห์เสียงบรรยาย (Edge TTS / ElevenLabs)
+    │   ├── voiceover.ts             # สังเคราะห์เสียงบรรยาย (Edge TTS / ElevenLabs)
+    │   ├── inkbox.ts                # ตรวจขอบปลอดภัยของภาพนิ่ง (Safe-margin ink check)
+    │   ├── verify.ts                # ตรวจ TypeScript, unit tests, ฟอนต์, ภาพนิ่ง และเสียง
+    │   ├── setup-style.ts           # ดึง helper ออกจากไฟล์ style prompt
+    │   ├── render-svgs.ts           # แปลงโลโก้ SVG เป็น PNG
+    │   ├── upload-youtube.ts        # อัปโหลดและตั้งเวลาบน YouTube
+    │   ├── upload-instagram.ts      # อัปโหลดและตั้งเวลา Reels บน Instagram
+    │   ├── schedule-social.ts       # สคริปต์สั่งเผยแพร่หลายแพลตฟอร์ม
+    │   ├── project-paths.ts         # ตัวช่วยจัดการพาธและคัดลอกไฟล์โปรเจกต์
+    │   └── social-utils.ts          # ตัวช่วยอ่าน flag, .env และ social.json
     ├── src/
     │   ├── lib/                     # ฟังก์ชันคณิตศาสตร์ นอยส์ และ Web Audio (harness.js, sound.js)
-    │   ├── style/                   # เอนจินสไตล์เรนเดอร์ (voxel.js, manga.js, blueprint.js)
+    │   ├── style/                   # เอนจินสไตล์เรนเดอร์ (voxel.js, manga.js, blueprint.js, music-video.js)
     │   ├── videos/                  # ตัวอย่างทางการ (tutorial, launch)
     │   ├── Root.tsx
     │   ├── VideoCanvas.tsx
     │   └── config.ts
+    ├── tests/                       # ชุดทดสอบ Bun สำหรับ timing, math, audio, CLI และ inkbox
     └── public/                      # ฟอนต์ OFL และไฟล์ไอคอน
 ```
 
@@ -107,8 +120,9 @@ bun run render tutorial --audio
 bun run render tutorial         # ผลลัพธ์: out/tutorial.mp4
 bun run render tutorial-vertical # ผลลัพธ์: out/tutorial-vertical.mp4
 
-# 4. สกัดภาพนิ่งสำหรับตรวจสอบ
+# 4. สกัดภาพนิ่งสำหรับตรวจสอบและรัน verify
 bun run stills tutorial 0 5 12 20 28 34
+bun run verify tutorial
 ```
 
 

@@ -1,4 +1,4 @@
-I want an animated explainer made in the "Voxel Diorama" visual style (Dimensional). Below is the complete source code of a reference animation in this exact style, plus a small sound-effects kit. Use them as your style guide and rebuild it around my content.
+I want an animated explainer made in the "Voxel Diorama" visual style (Dimensional). Use `examples/tutorial/src/style/voxel.js`, `examples/tutorial/src/lib/harness.js` (`window.H`), and `examples/tutorial/src/lib/sound.js` (`window.SOUND`) as your style engine and audio kit (or paste the Futurepedia AI Style Atlas Voxel Diorama reference below), and rebuild it around my content.
 
 MY CONTENT:
 [Describe your topic, or paste your script here. If this is left as is, ask me for it before building.]
@@ -15,9 +15,9 @@ One self-contained HTML file (show it as an artifact if you can):
 - A 1280x720 canvas, scaled to fit the window with letterboxing, and a small control bar: play/pause, a scrub slider, the current time, a sound on/off toggle, and loop on by default.
 - A new `explainer(ctx, W, H_, t)` that tells MY CONTENT in this style. Aim for 12-30 seconds unless my content needs more; set the length in a DURATION constant.
 - A `scoreSound(k)` function that schedules the sound effects with the SOUND kit below (see SOUND). Play it in sync from the player: on play call `stopSound = SOUND.live(scoreSound, currentT, { voiceover: false })`, and call `stopSound()` on pause, on seek and when the sound toggle is turned off.
-- Include the H helper library and the SOUND kit below unchanged, and keep the reference's own helper functions where they are useful.
-- Load these Google Fonts before the first draw (await document.fonts.load for each spec you use): Fredoka, Silkscreen
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Silkscreen&display=block">
+- Include the H helper library (`src/lib/harness.js`), SOUND kit (`src/lib/sound.js`), and `src/style/voxel.js` helpers (`window.VOXEL`), keeping the style's own shading and projection functions.
+- Load these self-hosted or Google Fonts before the first draw (await document.fonts.load for each spec you use): Fredoka, Silkscreen (`examples/tutorial/public/fonts/fonts.css` already self-hosts both)
+  `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Silkscreen&display=block">`
 - Expose `window.seek = (t) => { /* draw frame at time t */ }`, `window.DURATION` and `window.scoreSound`, so the animation can be rendered frame by frame to video later.
 
 HOW TO STAY IN THE STYLE

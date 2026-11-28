@@ -98,7 +98,7 @@ I want to create a product explainer video for my project:
 - Target audience: [e.g. Developers / Consumers / Businesses]
 - Duration: 30 seconds
 - Aspect ratio: [16:9 1920x1080 | 9:16 1080x1920 | both]
-- Frame rate: 30 fps
+- Frame rate: [60 | 30] fps
 - Language: [Thai / English]
 - Voiceover: [warm, friendly American female (en-US-AvaNeural) | none]
 

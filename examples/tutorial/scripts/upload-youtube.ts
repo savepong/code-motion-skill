@@ -1,7 +1,8 @@
 import { createServer } from "node:http"
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { exec } from "node:child_process"
+import { execFile } from "node:child_process"
+import { randomBytes } from "node:crypto"
 import { loadSocialConfig, loadSocialEnv, parseArgs } from "./social-utils"
 
 const root = join(import.meta.dir, "..")
@@ -113,6 +114,7 @@ async function getValidAccessToken(): Promise<string> {
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube",
   ]
+  const state = randomBytes(16).toString("hex")
   const authUrl =
     `https://accounts.google.com/o/oauth2/v2/auth?` +
     new URLSearchParams({
@@ -122,6 +124,7 @@ async function getValidAccessToken(): Promise<string> {
       scope: scopes.join(" "),
       access_type: "offline",
       prompt: "consent",
+      state,
     }).toString()
 
   return new Promise<string>((resolve, reject) => {
@@ -130,9 +133,10 @@ async function getValidAccessToken(): Promise<string> {
         const reqUrl = new URL(req.url || "/", `http://${req.headers.host}`)
         if (reqUrl.pathname === "/oauth2callback") {
           const code = reqUrl.searchParams.get("code")
-          if (!code) {
+          const returnedState = reqUrl.searchParams.get("state")
+          if (!code || returnedState !== state) {
             res.writeHead(400, { "Content-Type": "text/plain" })
-            res.end("Missing auth code in query string.")
+            res.end("Missing auth code or invalid OAuth state.")
             return
           }
 
@@ -186,11 +190,11 @@ async function getValidAccessToken(): Promise<string> {
       console.log(`\n👉 Authorize here:\n${authUrl}\n`)
       console.log(`Attempting to open your default browser automatically...`)
       if (process.platform === "darwin") {
-        exec(`open "${authUrl}"`)
+        execFile("open", [authUrl])
       } else if (process.platform === "win32") {
-        exec(`start "" "${authUrl}"`)
+        execFile("cmd", ["/c", "start", "", authUrl])
       } else {
-        exec(`xdg-open "${authUrl}"`)
+        execFile("xdg-open", [authUrl])
       }
     })
   })
@@ -303,16 +307,15 @@ async function run() {
     throw new Error(`YouTube did not return a resumable upload location header.`)
   }
 
-  // 5. Stream Video Chunks
+  // 5. Stream Video File
   console.log(`[YouTube] 2/3 Uploading video binary (${(fileSize / (1024 * 1024)).toFixed(2)} MB)...`)
-  const videoBuffer = readFileSync(videoPath)
   const uploadRes = await fetch(uploadUrl, {
     method: "PUT",
     headers: {
       "Content-Length": String(fileSize),
       "Content-Type": "video/mp4",
     },
-    body: videoBuffer,
+    body: Bun.file(videoPath),
   })
 
   if (!uploadRes.ok) {

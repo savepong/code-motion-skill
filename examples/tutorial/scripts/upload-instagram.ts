@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, statSync } from "node:fs"
+import { existsSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { loadSocialConfig, loadSocialEnv, parseArgs } from "./social-utils"
 
@@ -56,6 +56,9 @@ async function run() {
   let scheduledUnixSeconds: number | undefined
   if (scheduleTime) {
     const scheduledDate = new Date(scheduleTime)
+    if (Number.isNaN(scheduledDate.getTime())) {
+      throw new Error(`Invalid scheduled timestamp: ${scheduleTime}`)
+    }
     scheduledUnixSeconds = Math.floor(scheduledDate.getTime() / 1000)
     const nowSeconds = Math.floor(Date.now() / 1000)
     const diffSeconds = scheduledUnixSeconds - nowSeconds
@@ -140,7 +143,6 @@ async function run() {
 
   // 3. Upload Binary Video to rupload.facebook.com
   console.log(`[Instagram] 2/4 Uploading video bytes to Meta upload server (${(fileSize / (1024 * 1024)).toFixed(2)} MB)...`)
-  const videoBuffer = readFileSync(videoPath)
 
   const uploadRes = await fetch(uploadUri, {
     method: "POST",
@@ -150,7 +152,7 @@ async function run() {
       file_size: String(fileSize),
       "Content-Type": "application/octet-stream",
     },
-    body: videoBuffer,
+    body: Bun.file(videoPath),
   })
 
   if (!uploadRes.ok) {
@@ -171,7 +173,8 @@ async function run() {
     await sleep(5000)
 
     const statusRes = await fetch(
-      `https://graph.facebook.com/v21.0/${containerId}?fields=status_code,status&access_token=${igAccessToken}`
+      `https://graph.facebook.com/v21.0/${containerId}?fields=status_code,status`,
+      { headers: { Authorization: `Bearer ${igAccessToken}` } }
     )
 
     if (statusRes.ok) {

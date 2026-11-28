@@ -114,7 +114,7 @@
         const t = f / 12, u = Math.min(1, (t - 16.3) / 2.7), sp = 6 * u * (1 - u)
         if ((sp > 0.6 || f % 2 === 0) && t - lastT >= 1 / 12 - 1e-6) { tick(t, 1900 + u * 700, 0.7 + 0.3 * Math.min(1, sp), pan(990)); lastT = t }
       } }
-    k.play('impact', 19.0, { gain: 1.25, pan: pan(990) }) // 840 frames: the big hit
+    k.play('impact', 19.0, { gain: 1.25, pan: pan(990) }) // frame counter locks: the big hit
     k.play('stamp', 19.0, { gain: 0.5, pan: pan(990) })
     slam(on(19.9), 0.8, pan(640))
     k.play('pop', on(20.1), { f: 260, gain: 0.8, pan: pan(190) }) // MP4 file

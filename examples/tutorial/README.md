@@ -8,8 +8,8 @@ This directory contains full Remotion video compositions built using the `/code-
 |---|---|---|---|---|
 | `tutorial` | **Code Motion Skill Tutorial** (Manga Page) | 1280×720 (16:9) | 34.0s | Synthesized SFX + Optional Voiceover |
 | `tutorial-vertical` | **Code Motion Skill Tutorial** (Vertical) | 1080×1920 (9:16) | 34.0s | Synthesized SFX + Optional Voiceover |
-| `launch` | **Product Launch Reveal** (Popular Looks) | 1920×1080 (16:9) | 25.0s | Synthesized SFX + Voiceover |
-| `launch-vertical` | **Product Launch Reveal** (Vertical) | 1080×1920 (9:16) | 25.0s | Synthesized SFX + Voiceover |
+| `launch` | **Product Launch Reveal** (Popular Looks) | 1920×1080 (16:9) | 32.77s | Synthesized SFX + Voiceover |
+| `launch-vertical` | **Product Launch Reveal** (Vertical) | 1080×1920 (9:16) | 32.77s | Synthesized SFX + Voiceover |
 
 ---
 
@@ -50,10 +50,13 @@ bun run render launch                        # Output: out/launch.mp4
 bun run render launch-vertical               # Output: out/launch-vertical.mp4
 ```
 
-### 5. Check Test Stills
+### 5. Check Test Stills & Verify
 ```bash
 bun run stills tutorial 0 5 12 20 28 34
 bun run stills launch 0 4.9 11.3 17.8 25.6 31.8
+
+# Run TypeScript check, unit tests, font check, and still/audio verification
+bun run verify tutorial
 ```
 
 
@@ -69,8 +72,9 @@ bun run stills launch 0 4.9 11.3 17.8 25.6 31.8
   - `.remotion/` (bundler cache)
 - **Always committed (Core code):**
   - `src/lib/` (`harness.js`, `sound.js`)
-  - `src/style/` (`voxel.js`, `manga.js`, `blueprint.js`)
+  - `src/style/` (`voxel.js`, `manga.js`, `blueprint.js`, `music-video.js`)
   - `src/videos/` (canonical repo examples: `tutorial/`, `launch/`)
-  - `scripts/` (`render.ts`, `voiceover.ts`, `stills.ts`)
+  - `scripts/` (`render.ts`, `voiceover.ts`, `stills.ts`, `inkbox.ts`, `verify.ts`, `setup-style.ts`, `upload-youtube.ts`, `upload-instagram.ts`, `schedule-social.ts`)
+  - `tests/` (unit tests)
   - `public/fonts/` (OFL fonts)
 

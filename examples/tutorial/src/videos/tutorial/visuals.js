@@ -218,7 +218,7 @@
     };
 
     // ---------- page 3: render, get the MP4 ----------
-    const FR = Math.round(DURATION * 30);
+    const FR = Math.round(DURATION * (window.VIDEOS?.tutorial?.fps ?? 60));
     const page3 = (c, T) => {
       const R1 = [[24, 24], [1256, 24], [1256, 450], [24, 470]], R2 = [[24, 486], [1256, 466], [1256, 696], [24, 696]];
       panel(c, R1, 15.0, () => {
