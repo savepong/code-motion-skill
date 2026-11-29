@@ -6,10 +6,14 @@
     "render": "bun scripts/render.ts",
     "stills": "bun scripts/stills.ts",
     "voiceover": "bun scripts/voiceover.ts",
+    "inkbox": "bun scripts/inkbox.ts",
     "setup-style": "bun scripts/setup-style.ts",
     "upload:yt": "bun scripts/upload-youtube.ts",
     "upload:ig": "bun scripts/upload-instagram.ts",
-    "schedule": "bun scripts/schedule-social.ts"
+    "schedule": "bun scripts/schedule-social.ts",
+    "typecheck": "bunx tsc --noEmit",
+    "test": "bun test",
+    "verify": "bun scripts/verify.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.530",
@@ -19,5 +23,11 @@
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "remotion": "4.0.530"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
   }
 }

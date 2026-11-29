@@ -1,4 +1,4 @@
-I want an animated explainer made in the "Vintage Lithograph" visual style (Print & Archival). Below is the complete source code of a reference animation in this exact style, plus a small sound-effects kit. Use them as your style guide and rebuild it around my content.
+I want an animated explainer made in the "Vintage Lithograph" visual style (Print & Archival). Use `examples/tutorial/src/lib/harness.js` (`window.H`), `examples/tutorial/src/lib/sound.js` (`window.SOUND`), and the `code-motion` Remotion shell (`skills/code-motion/REFERENCE.md`) to build it around my content.
 
 MY CONTENT:
 Time zones: Who decided what time it is? Railroads, not governments, forced it (US, 1883).

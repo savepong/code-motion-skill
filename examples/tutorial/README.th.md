@@ -8,8 +8,8 @@
 |---|---|---|---|---|
 | `tutorial` | **วิดีโอสอนการใช้งานสกิล** (Manga Page) | 1280×720 (16:9) | 34.0 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงพากย์เสริม |
 | `tutorial-vertical` | **วิดีโอสอนการใช้งานสกิล** (แนวตั้ง) | 1080×1920 (9:16) | 34.0 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงพากย์เสริม |
-| `launch` | **เทรลเลอร์เปิดตัวผลิตภัณฑ์** (Popular Looks) | 1920×1080 (16:9) | 25.0 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงบรรยาย |
-| `launch-vertical` | **เทรลเลอร์เปิดตัวผลิตภัณฑ์** (แนวตั้ง) | 1080×1920 (9:16) | 25.0 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงบรรยาย |
+| `launch` | **เทรลเลอร์เปิดตัวผลิตภัณฑ์** (Popular Looks) | 1920×1080 (16:9) | 32.77 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงบรรยาย |
+| `launch-vertical` | **เทรลเลอร์เปิดตัวผลิตภัณฑ์** (แนวตั้ง) | 1080×1920 (9:16) | 32.77 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงบรรยาย |
 
 ---
 
@@ -50,10 +50,13 @@ bun run render launch                        # ผลลัพธ์: out/launch
 bun run render launch-vertical               # ผลลัพธ์: out/launch-vertical.mp4
 ```
 
-### 5. สกัดภาพนิ่งเพื่อตรวจสอบ
+### 5. สกัดภาพนิ่งและตรวจสอบความเรียบร้อย
 ```bash
 bun run stills tutorial 0 5 12 20 28 34
 bun run stills launch 0 4.9 11.3 17.8 25.6 31.8
+
+# ตรวจ TypeScript, unit tests, ฟอนต์ และเช็กภาพนิ่ง/เสียงอัตโนมัติ
+bun run verify tutorial
 ```
 
 
@@ -69,8 +72,9 @@ bun run stills launch 0 4.9 11.3 17.8 25.6 31.8
   - โฟลเดอร์ `.remotion/`
 - **บันทึกลง Git เสมอ (โค้ดหลักของสกิล):**
   - `src/lib/` (`harness.js`, `sound.js`)
-  - `src/style/` (`voxel.js`, `manga.js`, `blueprint.js`)
+  - `src/style/` (`voxel.js`, `manga.js`, `blueprint.js`, `music-video.js`)
   - `src/videos/` (ตัวอย่างมาตรฐานของ repo: `tutorial/`, `launch/`)
-  - `scripts/` (`render.ts`, `voiceover.ts`, `stills.ts`)
+  - `scripts/` (`render.ts`, `voiceover.ts`, `stills.ts`, `inkbox.ts`, `verify.ts`, `setup-style.ts`, `upload-youtube.ts`, `upload-instagram.ts`, `schedule-social.ts`)
+  - `tests/` (ชุดทดสอบอัตโนมัติ)
   - `public/fonts/` (ฟอนต์ที่มีสัญญาอนุญาต OFL)
 

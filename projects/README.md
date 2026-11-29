@@ -15,7 +15,16 @@ Each project in `projects/<id>/` can contain:
 - `images/` — (Optional) High-resolution background art or assets.
 - `out/` — Rendered MP4 video (`<id>.mp4`), stills (`<id>-<t>.png`), and temporary voice clips (`voice-<id>/`).
 
-## Rendering a Project
+## Registering & Rendering a Project
+
+Create a gitignored `projects/index.ts` to register your local projects with the `examples/tutorial` Remotion shell:
+
+```ts
+import "./my-video/visuals.js"
+import "./my-video/score.js"
+```
+
+`examples/tutorial/src/videos/index.ts` loads `projects/index.ts` automatically when present, and skips it cleanly on a fresh clone.
 
 From `examples/tutorial/`:
 

@@ -4,25 +4,37 @@ import "../lib/sound.js"
 import "../style/manga.js"
 import "../style/blueprint.js"
 import "../style/voxel.js"
+import "../style/music-video.js"
+import "./tutorial/timing.js"
 import "./tutorial/visuals.js"
 import "./tutorial/score.js"
 import "./tutorial/vertical.js"
-// User / Personal Projects (from root projects/)
-import "../../../../projects/suno-mv/music-video.js"
-import "../../../../projects/suno-mv/visuals.js"
-import "../../../../projects/eternal-horizon/visuals.js"
-import "../../../../projects/zipper-loop/visuals.js"
-import "../../../../projects/zipper-loop/score.js"
-import "../../../../projects/thailand-flood-loop/visuals.js"
-import "../../../../projects/thailand-flood-loop/score.js"
-import "../../../../projects/aiml-halloween-talk/score.js"
-import "../../../../projects/aiml-halloween-talk/visuals.js"
-import "../../../../projects/time-zones/visuals.js"
-import "../../../../projects/time-zones/score.js"
 import "./launch/logos.js"
 import "./launch/visuals.js"
 import "./launch/score.js"
 import "./launch/vertical.js"
+
+// Load optional gitignored local projects (root projects/index.ts) without failing on clean clones.
+declare const require:
+  | {
+      context: (
+        directory: string,
+        useSubdirectories: boolean,
+        regExp: RegExp
+      ) => { keys: () => string[]; (id: string): unknown }
+    }
+  | undefined
+
+try {
+  const localProjects = require?.context("../../../../projects", false, /^\.\/index\.(ts|js)$/)
+  if (localProjects) {
+    for (const key of localProjects.keys()) {
+      localProjects(key)
+    }
+  }
+} catch {
+  // No local projects/index.ts or bundler without require.context
+}
 
 type Draw = (ctx: CanvasRenderingContext2D, w: number, h: number, t: number) => void
 type OfflineResult = { inter: Float32Array; peak: number; sr: number }
@@ -47,6 +59,7 @@ declare global {
       renderOffline: (score: unknown, duration: number, sampleRate: number, opts: object) => Promise<OfflineResult>
     }
     LOGO: HTMLImageElement | null
+    TIMING: Record<string, unknown>
     LOADED_IMAGES: Record<string, HTMLImageElement>
   }
 }

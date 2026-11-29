@@ -19,7 +19,7 @@ public/*.wav
 public/*.mp3
 public/*.mp4
 
-# Project symlinks in public (kept in root projects/)
-public/images/eternal-horizon
-public/images/mv
-public/thailand-flood-*.html
+# Local project assets and symlinks in public (kept in root projects/)
+public/*.html
+public/images/*
+!public/images/logos/
