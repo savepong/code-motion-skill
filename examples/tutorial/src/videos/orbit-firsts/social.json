@@ -1,0 +1,40 @@
+{
+  "youtube": {
+    "title": "Firsts in Orbit: From Sputnik to a Landed Booster (1957 → 2015)",
+    "description": "Seventy years of spaceflight on one line: Sputnik 1, Gagarin, Apollo 11, Salyut 1, the first Shuttle flight, the first ISS module, Expedition 1 and the first Falcon 9 booster landing. Then 9,131 days of people living aboard the ISS without a break (2 Nov 2000 to its 25th anniversary), and Saturn V vs Falcon Heavy.\n\nSources: NASA, Roscosmos, SpaceX. Payload to low Earth orbit is for expendable configurations.\n\n#space #spaceflight #timeline #iss #codemotion",
+    "tags": ["space history", "spaceflight timeline", "sputnik", "apollo 11", "iss", "falcon 9", "saturn v", "falcon heavy", "code-motion"],
+    "categoryId": "27",
+    "defaultLanguage": "en",
+    "privacyStatus": "private",
+    "containsSyntheticMedia": false,
+    "thumbnailTitle": "FIRSTS IN ORBIT",
+    "thumbnailSubtitle": "Sputnik → landed booster",
+    "thumbnailBadge": "TIMELINE",
+    "thumbnailAt": 16
+  },
+  "instagram": {
+    "caption": "Seventy years of firsts in orbit on one line, from Sputnik 1 (1957) to the first landed Falcon 9 booster (2015). Plus 9,131 days of people aboard the ISS nonstop. Sources: NASA, Roscosmos, SpaceX. #space #timeline #iss",
+    "thumbOffsetMs": 16000
+  },
+  "tiktok": {
+    "caption": "58 years from the first satellite to the first landed booster #space #timeline #iss",
+    "privacyLevel": "PUBLIC_TO_EVERYONE"
+  },
+  "facebook": {
+    "description": "Firsts in orbit, 1957 to 2015, as one timeline: Sputnik 1, Gagarin, Apollo 11, Salyut 1, Columbia, Zarya, Expedition 1 and Falcon 9. Sources: NASA, Roscosmos, SpaceX."
+  },
+  "x": {
+    "text": "From Sputnik 1 (1957) to the first landed Falcon 9 booster (2015): 58 years of firsts in orbit on one timeline. Plus 9,131 days of people aboard the ISS without a break. #space"
+  },
+  "linkedin": {
+    "title": "Firsts in Orbit",
+    "commentary": "Seventy years of spaceflight firsts on one timeline, a 25-year ISS day counter, and Saturn V vs Falcon Heavy. Built with the code-motion timeline style. Sources: NASA, Roscosmos, SpaceX. #space #dataviz",
+    "visibility": "PUBLIC"
+  },
+  "files": {
+    "landscapeVideo": "out/orbit-firsts.mp4",
+    "verticalVideo": "out/orbit-firsts-vertical.mp4",
+    "thumbnail": "out/orbit-firsts-thumb.png",
+    "coverVertical": "out/orbit-firsts-cover-vertical.png"
+  }
+}

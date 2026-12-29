@@ -1,0 +1,40 @@
+{
+  "youtube": {
+    "title": "The World's Biggest City Is About to Change (UN Data, 2018 → 2030)",
+    "description": "Tokyo was the world's biggest city in 2018, UN data shows. UN projections say Delhi passes it around 2028. A bar race of the eight largest urban areas, 2018 to 2030.\n\nSource: UN DESA, World Urbanization Prospects 2018 (urban agglomerations). Years between 2018 and 2030 are straight-line interpolated.\n\n#dataviz #cities #delhi #tokyo #codemotion",
+    "tags": ["largest cities", "megacities", "delhi", "tokyo", "bar chart race", "data visualization", "code-motion"],
+    "categoryId": "27",
+    "defaultLanguage": "en",
+    "privacyStatus": "private",
+    "containsSyntheticMedia": false,
+    "thumbnailTitle": "DELHI PASSES TOKYO",
+    "thumbnailSubtitle": "UN data · 2018 → 2030",
+    "thumbnailBadge": "BAR RACE",
+    "thumbnailAt": 13
+  },
+  "instagram": {
+    "caption": "The world's biggest city is about to change. UN projections: Delhi passes Tokyo around 2028. Source: UN DESA WUP 2018. #dataviz #cities #delhi #tokyo",
+    "thumbOffsetMs": 13000
+  },
+  "tiktok": {
+    "caption": "Tokyo's reign as the world's biggest city ends around 2028 (UN data) #dataviz #cities #delhi",
+    "privacyLevel": "PUBLIC_TO_EVERYONE"
+  },
+  "facebook": {
+    "description": "The eight biggest cities on Earth, 2018 to 2030, as a bar race. UN projections put Delhi ahead of Tokyo around 2028. Source: UN DESA, World Urbanization Prospects 2018."
+  },
+  "x": {
+    "text": "Delhi is projected to pass Tokyo as the world's biggest city around 2028. Bar race of the top 8, 2018 → 2030 (UN DESA WUP 2018). #dataviz"
+  },
+  "linkedin": {
+    "title": "The World's Biggest City Is About to Change",
+    "commentary": "A bar race of the eight largest urban areas, 2018 → 2030, from UN DESA's World Urbanization Prospects 2018. Built with the code-motion data-chart style. #dataviz #urbanization",
+    "visibility": "PUBLIC"
+  },
+  "files": {
+    "landscapeVideo": "out/megacity-race.mp4",
+    "verticalVideo": "out/megacity-race-vertical.mp4",
+    "thumbnail": "out/megacity-race-thumb.png",
+    "coverVertical": "out/megacity-race-cover-vertical.png"
+  }
+}

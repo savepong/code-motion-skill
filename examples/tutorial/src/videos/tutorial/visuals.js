@@ -218,7 +218,7 @@
     };
 
     // ---------- page 3: render, get the MP4 ----------
-    const FR = Math.round(DURATION * 30);
+    const FR = Math.round(DURATION * (window.VIDEOS?.tutorial?.fps ?? 60));
     const page3 = (c, T) => {
       const R1 = [[24, 24], [1256, 24], [1256, 450], [24, 470]], R2 = [[24, 486], [1256, 466], [1256, 696], [24, 696]];
       panel(c, R1, 15.0, () => {
@@ -298,10 +298,34 @@
     };
     page4V.native = true;
 
+    // ---------- page 4, drawn natively for the 1:1 square cut ----------
+    const page4S = (c, T) => {
+      const S = [[28, 28], [1052, 28], [1052, 1052], [28, 1052]];
+      panel(c, S, 23.0, () => {
+        c.fillStyle = tone(c, 0.2); c.fillRect(0, 0, 1080, 1080);
+        c.fillStyle = '#fbfaf6'; c.beginPath(); c.ellipse(540, 480, 460, 340, 0, 0, TAU); c.fill();
+        c.fillStyle = '#000'; focusLines(c, 540, 480, 420, 960, 220, r, 5);
+        pop(c, 23.45, 540, 235, () => { c.save(); c.font = '400 104px "Archivo Black"'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 14; c.strokeStyle = '#fff'; c.strokeText('/code-motion', 540, 235); c.fillStyle = '#000'; c.fillText('/code-motion', 540, 235); c.restore(); });
+        const steps = ['ติดตั้ง', 'สั่ง', 'อนุมัติ', 'ดู Studio', 'render'];
+        c.save(); c.font = '700 38px "Mali"'; const ws = steps.map((s) => c.measureText(s).width + 36); c.restore();
+        const gap = 36, total = ws.reduce((a, b) => a + b, 0) + gap * (steps.length - 1); let x = 540 - total / 2;
+        steps.forEach((s, i) => {
+          const cx = x + ws[i] / 2, t0 = 24.0 + i * 0.3;
+          pop(c, t0, cx, 420, () => { c.save(); c.font = '700 38px "Mali"'; const w = ws[i]; c.fillStyle = '#000'; c.fillRect(cx - w / 2 + 6, 392, w, 62); c.fillStyle = '#fff'; c.fillRect(cx - w / 2, 386, w, 62); c.lineWidth = 3; c.strokeStyle = '#000'; c.strokeRect(cx - w / 2, 386, w, 62); c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, cx, 419); c.restore(); });
+          if (i < steps.length - 1) mArrow(c, [[x + ws[i] + 5, 417], [x + ws[i] + gap * 0.5, 417], [x + ws[i] + gap - 14, 417]], 11, (T - t0 - 0.15) / 0.12);
+          x += ws[i] + gap;
+        });
+        if (T > 25.6) { const msg = ['แค่ติดตั้ง skill ในโปรเจกต์ของคุณ', 'แล้วทำตามขั้นตอนที่ skill บอก ก็ได้วิดีโอ']; c.save(); c.font = F(34, 'ก'); const w = Math.max(...msg.map((m) => c.measureText(m).width)) + 42; c.restore();
+          pop(c, 25.6, 540, 620, () => nbox(c, 540 - w / 2, 555, msg, 34)); }
+        robot(c, 540, 860, 0.54, 'happy', T);
+      });
+    };
+    page4S.native = true;
+
     // ---------- page turns ----------
     ctx.fillStyle = '#d9d6cf'; ctx.fillRect(0, 0, W, H_);
-    // 9:16: each landscape page is drawn at 2x, then its panels are cut out and stacked in reading order
-    const V = H_ > W, RS = V ? 2 : 1, LW = 1280, LH = 720;
+    // 9:16 & 1:1: each landscape page is drawn at 2x, then its panels are cut out and re-laid for the canvas
+    const V = H_ > W * 1.1, SQ = !V && W <= H_ * 1.1, RS = V || SQ ? 2 : 1, LW = 1280, LH = 720;
     const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
     const CUTS = new Map([
       [page1, [[[24, 24], [600, 24], [570, 696], [24, 696]], [[616, 24], [1256, 24], [1256, 696], [586, 696]]]],
@@ -310,8 +334,20 @@
       [page3, [[[24, 24], [684, 24], [684, 462], [24, 470]], [[690, 24], [1256, 24], [1256, 450], [690, 460]], [[24, 486], [1256, 466], [1256, 696], [24, 696]]]]
     ]);
     const stack = (L, cuts) => {
-      const out = H.layer(W, H_), c = out.getContext('2d'), M = 40, G = 30, maxW = W - M * 2;
+      const out = H.layer(W, H_), c = out.getContext('2d'), M = SQ ? 48 : 40, G = SQ ? 24 : 30, maxW = W - M * 2;
       c.fillStyle = '#fbfaf6'; c.fillRect(0, 0, W, H_);
+      if (SQ) {
+        // Arrange landscape page cleanly inside the 1:1 frame with balanced manga margins and ink border.
+        const padX = M, availW = W - padX * 2, availH = H_ - M * 2;
+        const sc = Math.min(availW / LW, availH / LH);
+        const dw = LW * sc, dh = LH * sc, dx = (W - dw) / 2, dy = (H_ - dh) / 2;
+        c.fillStyle = tone(c, 0.14); c.fillRect(0, 0, W, H_);
+        c.fillStyle = '#000'; c.fillRect(dx + 10, dy + 10, dw, dh);
+        c.fillStyle = '#fbfaf6'; c.fillRect(dx, dy, dw, dh);
+        c.drawImage(L, dx, dy, dw, dh);
+        c.lineWidth = 4; c.strokeStyle = '#000'; c.strokeRect(dx, dy, dw, dh);
+        return out;
+      }
       const box = cuts.map((P) => { const xs = P.map((q) => q[0]), ys = P.map((q) => q[1]); const bx = Math.min(...xs), by = Math.min(...ys); return { P, bx, by, bw: Math.max(...xs) - bx, bh: Math.max(...ys) - by }; });
       box.forEach((b) => { b.s = Math.min(maxW / b.bw, 1.6); });
       const avail = H_ - M * 2 - G * (box.length - 1), need = box.reduce((a, b) => a + b.bh * b.s, 0), k = Math.min(1, avail / need);
@@ -327,9 +363,9 @@
     };
     const drawPage = (fn, T, shift = 0) => {
       T -= shift; tq = Math.floor(T * 12) / 12;
-      const native = !V || fn.native, L = native ? H.layer(W, H_) : H.layer(LW * RS, LH * RS), c = L.getContext('2d');
+      const native = (!V && !SQ) || fn.native, L = native ? H.layer(W, H_) : H.layer(LW * RS, LH * RS), c = L.getContext('2d');
       if (!native) c.scale(RS, RS);
-      c.fillStyle = '#fbfaf6'; c.fillRect(0, 0, LW, H_ > LH ? H_ : LH); c.lineCap = 'round'; c.lineJoin = 'round'; fn(c, T);
+      c.fillStyle = '#fbfaf6'; c.fillRect(0, 0, native ? W : LW, native ? H_ : LH); c.lineCap = 'round'; c.lineJoin = 'round'; fn(c, T);
       return native ? L : stack(L, CUTS.get(fn) || CUTS.get(page1));
     };
     const turn = (A, B, p) => {
@@ -345,7 +381,7 @@
         ctx.fillStyle = sg; ctx.fillRect(fx, 0, 60, H_);
       }
     };
-    const P4 = V ? page4V : page4;
+    const P4 = V ? page4V : SQ ? page4S : page4;
     // the takeaway page doubles as the cover, drawn finished
     const cover = (c) => { tq = PG.page4.to; P4(c, PG.page4.to); };
     cover.native = P4.native;
@@ -361,5 +397,20 @@
   }
 
   window.VIDEOS = window.VIDEOS || {};
-  window.VIDEOS.tutorial = { ...window.VIDEOS.tutorial, draw: explainer, duration: DURATION };
+  const _origExplainer = explainer;
+  function explainerSafe(ctx, W, H_, t, variant) {
+    if (window.LAYOUT) window.LAYOUT.viewport(W, H_);
+    return _origExplainer(ctx, W, H_, t, variant);
+  }
+  window.VIDEOS.tutorial = {
+    ...window.VIDEOS.tutorial,
+    draw: explainerSafe,
+    duration: DURATION,
+    fps: 60,
+    lang: 'en',
+    captionTheme: 'clean-light',
+    captionBottom: 0.08,
+    series: { name: 'Code Motion', episode: 1, showBadge: false },
+    progressBar: { enabled: true, position: 'top', color: '#e63946' },
+  };
 })();

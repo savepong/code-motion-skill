@@ -1,0 +1,43 @@
+{
+  "youtube": {
+    "title": "The Suez Chokepoint — Editorial Documentary Map Explainer",
+    "description": "How 193 kilometers of water carries roughly 12% of global seaborne trade — built as deterministic TopoJSON map motion graphics in code-motion.\n\n#suezcanal #maps #dataviz #codemotion",
+    "tags": ["suez canal", "editorial map", "cartography", "trade", "code-motion"],
+    "categoryId": "27",
+    "defaultLanguage": "en",
+    "privacyStatus": "private",
+    "containsSyntheticMedia": false,
+    "thumbnailTitle": "THE SUEZ CHOKEPOINT",
+    "thumbnailSubtitle": "193 km · 12% of World Trade",
+    "thumbnailBadge": "MAP DOC",
+    "thumbnailTheme": "editorial-gold",
+    "thumbnailAt": 4
+  },
+  "instagram": {
+    "caption": "How a 193 km canal shapes global trade — animated editorial cartography in code. #suezcanal #maps #dataviz",
+    "thumbOffsetMs": 3000
+  },
+  "tiktok": {
+    "caption": "How 193 km of water moves 12% of global trade! #suezcanal #maps #geography",
+    "privacyLevel": "PUBLIC_TO_EVERYONE"
+  },
+  "facebook": {
+    "description": "The Suez Chokepoint — editorial documentary map explainer rendered in 60 FPS code. #suezcanal #maps #dataviz"
+  },
+  "x": {
+    "text": "The Suez Chokepoint: 193 km carrying ~12% of global trade, animated with deterministic TopoJSON cartography in code-motion. #maps #dataviz"
+  },
+  "linkedin": {
+    "title": "The Suez Chokepoint — Editorial Documentary Map",
+    "commentary": "Programmatic editorial cartography showing how the Suez Canal reshapes global maritime trade routes. #dataviz #cartography #codemotion",
+    "visibility": "PUBLIC"
+  },
+  "files": {
+    "landscapeVideo": "out/suez-story.mp4",
+    "verticalVideo": "out/suez-story-vertical.mp4",
+    "squareVideo": "out/suez-story-square.mp4",
+    "thumbnail": "out/suez-story-thumb.png",
+    "coverVertical": "out/suez-story-cover-vertical.png",
+    "srt": "out/suez-story.srt"
+  }
+}

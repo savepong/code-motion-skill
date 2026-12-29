@@ -1,0 +1,43 @@
+{
+  "youtube": {
+    "title": "Code Motion Manga Tutorial — Deterministic Videos as Code",
+    "description": "Learn how to author deterministic animated explainers in plain Canvas 2D and Web Audio code and render them to MP4 with Remotion.\n\n#codemotion #remotion #videoascode #canvas2d",
+    "tags": ["code-motion", "remotion", "video-as-code", "manga", "tutorial"],
+    "categoryId": "27",
+    "defaultLanguage": "en",
+    "privacyStatus": "private",
+    "containsSyntheticMedia": false,
+    "thumbnailTitle": "CODE YOUR VIDEOS",
+    "thumbnailSubtitle": "Canvas 2D + Web Audio",
+    "thumbnailBadge": "TUTORIAL",
+    "thumbnailTheme": "clean-light",
+    "thumbnailAt": 4
+  },
+  "instagram": {
+    "caption": "Write deterministic animated explainers as plain Canvas 2D & Web Audio code. #codemotion #remotion #videoascode",
+    "thumbOffsetMs": 3000
+  },
+  "tiktok": {
+    "caption": "Code Motion Manga Tutorial — deterministic videos as code! #codemotion #remotion #devtools",
+    "privacyLevel": "PUBLIC_TO_EVERYONE"
+  },
+  "facebook": {
+    "description": "Write deterministic animated explainers as plain Canvas 2D & Web Audio code with Remotion. #codemotion #remotion"
+  },
+  "x": {
+    "text": "Deterministic manga-style product videos written as plain Canvas 2D + Web Audio code and rendered via Remotion. #codemotion #remotion"
+  },
+  "linkedin": {
+    "title": "Code Motion Manga Tutorial — Videos as Code",
+    "commentary": "Build reproducible animated explainers with Canvas 2D, synthesized Web Audio, and Remotion. #codemotion #remotion #engineering",
+    "visibility": "PUBLIC"
+  },
+  "files": {
+    "landscapeVideo": "out/tutorial.mp4",
+    "verticalVideo": "out/tutorial-vertical.mp4",
+    "squareVideo": "out/tutorial-square.mp4",
+    "thumbnail": "out/tutorial-thumb.png",
+    "coverVertical": "out/tutorial-cover-vertical.png",
+    "srt": "out/tutorial.srt"
+  }
+}

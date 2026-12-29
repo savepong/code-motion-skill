@@ -1,0 +1,44 @@
+{
+  "engine": "edge",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "duration": 32.77,
+  "social": {
+    "title": "Introducing code-motion — Product Videos Written as Code",
+    "description": "Write product videos and animated explainers as plain deterministic Canvas 2D and Web Audio code, styled from the AI Style Atlas and rendered with Remotion.\n\n#codemotion #remotion #videoascode #devtools",
+    "tags": ["code-motion", "remotion", "video-as-code", "canvas", "devtools"],
+    "containsSyntheticMedia": false
+  },
+  "beats": [
+    {
+      "start": 0.4,
+      "chapter": "Introducing Code Motion",
+      "text": "Introducing code motion."
+    },
+    {
+      "start": 2.9,
+      "chapter": "Videos Written as Code",
+      "text": "Product videos, written as code. Every frame is drawn from time, and every sound is synthesized."
+    },
+    {
+      "start": 10.0,
+      "chapter": "AI Style Atlas",
+      "text": "Pick any of eighty-six looks from the AI Style Atlas."
+    },
+    {
+      "start": 14.1,
+      "chapter": "Agent Workflow",
+      "text": "Your coding agent storyboards it, writes it, and renders the MP4. No video editor."
+    },
+    {
+      "start": 20.6,
+      "chapter": "Versioned in Git",
+      "text": "It all lives in git, so you can review a video in a pull request, and render it again any time."
+    },
+    {
+      "start": 27.4,
+      "chapter": "Works Everywhere",
+      "text": "Code motion. Works with Claude Code, Codex, Cursor, and more."
+    }
+  ]
+}

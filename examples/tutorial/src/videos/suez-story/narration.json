@@ -1,0 +1,39 @@
+{
+  "engine": "edge",
+  "voice": "en-US-AndrewNeural",
+  "duration": 27.0,
+  "local": {
+    "model": "auto",
+    "voice": "am_michael"
+  },
+  "elevenlabs": {
+    "voice": "JBFqnCBsd6RMkjVDRZzb",
+    "model": "eleven_multilingual_v2"
+  },
+  "beats": [
+    {
+      "start": 0.3,
+      "text": "One narrow canal rewired global trade."
+    },
+    {
+      "start": 3.8,
+      "text": "Before 1869, ships from Europe to Asia had to sail around Africa."
+    },
+    {
+      "start": 9.1,
+      "text": "Cutting across Egypt shaved six thousand four hundred kilometers off the trip."
+    },
+    {
+      "start": 14.5,
+      "text": "Just one hundred ninety three kilometers connecting two major seas."
+    },
+    {
+      "start": 19.5,
+      "text": "Today, roughly twelve percent of all global trade flows here."
+    },
+    {
+      "start": 23.9,
+      "text": "One narrow line connecting one world."
+    }
+  ]
+}

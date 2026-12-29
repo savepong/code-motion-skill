@@ -1,0 +1,1837 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODE-MOTION · Style & Prompt Gallery</title>
+  <link rel="stylesheet" href="public/fonts/fonts.css" />
+  <style>
+    :root {
+      --bg-canvas: #0b0d10;
+      --bg-deck: #11151b;
+      --bg-panel: #161b23;
+      --bg-panel-hover: #1c232d;
+      --bg-inset: #0d1015;
+      --border-hairline: #252d3a;
+      --border-strong: #364152;
+
+      --ink-primary: #f2efe9;
+      --ink-secondary: #a8b3c2;
+      --ink-muted: #6e7b8c;
+
+      --accent-signal: #ff4d2e;
+      --accent-signal-dim: rgba(255, 77, 46, 0.14);
+      --accent-lime: #b8ff3b;
+      --accent-lime-dim: rgba(184, 255, 59, 0.12);
+      --accent-amber: #ffb020;
+      --accent-amber-dim: rgba(255, 176, 32, 0.14);
+      --accent-cyan: #38bdf8;
+      --accent-cyan-dim: rgba(56, 189, 248, 0.14);
+      --accent-violet: #a78bfa;
+      --accent-violet-dim: rgba(167, 139, 250, 0.15);
+
+      --font-display: "Oswald", "Kanit", sans-serif;
+      --font-body: "Inter", "Kanit", sans-serif;
+      --font-mono: "IBM Plex Mono", "Space Mono", monospace;
+
+      --radius-xs: 2px;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --shadow-deck: 0 18px 50px rgba(0, 0, 0, 0.55);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.7;
+    }
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+    button { cursor: pointer; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 13, 16, 0.94);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 12px 20px;
+    }
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-signal);
+      border: 1px solid rgba(242, 239, 233, 0.35);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-xs);
+      font: 600 11px/1.35 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-inset);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .pill.cyan {
+      color: var(--accent-cyan);
+      background: var(--accent-cyan-dim);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .pill.lime {
+      color: var(--accent-lime);
+      background: var(--accent-lime-dim);
+      border-color: rgba(184, 255, 59, 0.45);
+    }
+    .pill.amber {
+      color: var(--accent-amber);
+      background: var(--accent-amber-dim);
+      border-color: rgba(255, 176, 32, 0.45);
+    }
+    .pill.signal {
+      color: var(--accent-signal);
+      background: var(--accent-signal-dim);
+      border-color: rgba(255, 77, 46, 0.45);
+    }
+    .pill.violet {
+      color: var(--accent-violet);
+      background: var(--accent-violet-dim);
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .search {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font: 400 12px var(--font-mono);
+      width: 260px;
+      transition: border-color 0.14s ease;
+    }
+    .search:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+    .search::placeholder { color: var(--ink-muted); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-panel);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      font: 600 11px/1.2 var(--font-mono);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .btn:hover {
+      background: var(--bg-panel-hover);
+      border-color: var(--accent-cyan);
+    }
+    .btn-primary {
+      background: var(--accent-signal);
+      border-color: var(--accent-signal);
+      color: #0b0d10;
+    }
+    .btn-primary:hover {
+      background: #ff6247;
+      border-color: #ff6247;
+    }
+    .btn-lime {
+      background: var(--accent-lime-dim);
+      border-color: rgba(184, 255, 59, 0.55);
+      color: var(--accent-lime);
+    }
+    .btn-lime:hover {
+      background: rgba(184, 255, 59, 0.22);
+      border-color: var(--accent-lime);
+    }
+    .btn-cyan {
+      background: var(--accent-cyan-dim);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: var(--accent-cyan);
+    }
+    .btn-cyan:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--accent-cyan);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border-hairline);
+      color: var(--ink-secondary);
+    }
+    .btn-ghost:hover {
+      color: var(--ink-primary);
+      background: var(--bg-panel);
+      border-color: var(--border-strong);
+    }
+    .scrub-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-deck);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 4px 10px;
+      font: 600 11px var(--font-mono);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .scrub-wrap input[type="range"] {
+      accent-color: var(--accent-signal);
+      width: 110px;
+      cursor: pointer;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      background: var(--bg-deck);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xs);
+      padding: 4px 10px;
+      font: 600 11px/1.3 var(--font-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all 0.14s ease;
+    }
+    .chip:hover {
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+    .chip.active {
+      background: var(--accent-signal-dim);
+      color: var(--ink-primary);
+      border-color: rgba(255, 77, 46, 0.55);
+    }
+    main {
+      position: relative;
+      z-index: 1;
+      padding: 18px 20px 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-panel-hover);
+      border-color: var(--border-strong);
+    }
+    .card.in-mix {
+      border-color: rgba(56, 189, 248, 0.72);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.3);
+    }
+    .card-canvas-wrap {
+      position: relative;
+      background: #000;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .card canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .card-badge-row {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .card-badge-row .pill {
+      backdrop-filter: blur(8px);
+      background: rgba(11, 13, 16, 0.82);
+    }
+    .card-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+    .global-tag {
+      font: 600 11px var(--font-mono);
+      color: var(--accent-cyan);
+      background: var(--accent-cyan-dim);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 2px 6px;
+      border-radius: var(--radius-xs);
+      white-space: nowrap;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font: 500 11px var(--font-mono);
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+    .prompt-tag {
+      color: var(--accent-amber);
+      background: var(--accent-amber-dim);
+      border: 1px solid rgba(255, 176, 32, 0.3);
+      padding: 1px 6px;
+      border-radius: var(--radius-xs);
+    }
+    .summary {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+    .example-box {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .example-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .example-title {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+    .example-hook {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .project-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .project-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+      border: 1px solid rgba(184, 255, 59, 0.38);
+      background: var(--accent-lime-dim);
+      color: var(--accent-lime);
+      font: 600 11px/1.3 var(--font-mono);
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .project-chip:hover {
+      background: rgba(184, 255, 59, 0.24);
+      border-color: var(--accent-lime);
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .card-actions .studio-only {
+      display: none;
+    }
+    body.studio-embed .card-actions .studio-only {
+      display: inline-flex;
+    }
+    .action-btn {
+      background: var(--bg-deck);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      font: 600 11px/1.2 var(--font-mono);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .action-btn:hover {
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-panel-hover);
+    }
+    .action-btn.primary {
+      background: var(--accent-lime-dim);
+      border-color: rgba(184, 255, 59, 0.55);
+      color: var(--accent-lime);
+    }
+    .action-btn.primary:hover {
+      background: rgba(184, 255, 59, 0.24);
+    }
+    .action-btn.mixed {
+      background: var(--accent-cyan-dim);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: var(--accent-cyan);
+    }
+    .action-btn.amber {
+      background: var(--accent-amber-dim);
+      border-color: rgba(255, 176, 32, 0.5);
+      color: var(--accent-amber);
+    }
+    .action-btn.amber:hover {
+      background: rgba(255, 176, 32, 0.24);
+    }
+    body.studio-embed .brand .rec-dot,
+    body.studio-embed .brand h1 {
+      display: none;
+    }
+
+    /* ── Studio-Matched Modal ───────────────────────────────── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 7, 10, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(1080px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-deck);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-deck);
+    }
+    .modal-top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(17, 21, 27, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .modal-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .modal-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-signal);
+      font-weight: 600;
+    }
+    .modal-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    #modalTitle {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-content {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal canvas {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: #000;
+      display: block;
+    }
+    .modal-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 10px;
+    }
+    .modal-tab {
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font: 600 11px var(--font-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .modal-tab.active {
+      background: var(--accent-signal-dim);
+      border-color: rgba(255, 77, 46, 0.55);
+      color: var(--ink-primary);
+    }
+    .prompt-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .panel-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel-card-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+    .prompt-pre {
+      margin: 0;
+      background: var(--bg-inset);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font: 400 11.5px/1.55 var(--font-mono);
+      color: var(--ink-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .spec-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .spec-box label {
+      display: block;
+      font: 600 11px var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .spec-box code {
+      font: 600 11.5px var(--font-mono);
+      color: var(--accent-cyan);
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-row">
+      <div class="brand">
+        <span class="rec-dot"></span>
+        <h1>CODE-MOTION · STYLE GALLERY</h1>
+        <span class="pill cyan" id="countPill">Loading...</span>
+      </div>
+      <div class="controls">
+        <input class="search" id="searchInput" type="search" placeholder="Search styles, prompts, globals, examples..." />
+        <button class="btn" id="playBtn">Pause</button>
+        <div class="scrub-wrap">
+          <input id="timeSlider" type="range" min="0" max="6" step="0.05" value="1.5" />
+          <span id="timeLabel">1.50s</span>
+        </div>
+      </div>
+    </div>
+    <div class="filters" id="familyFilters"></div>
+  </header>
+
+  <main id="grid"></main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-top">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow" id="modalFamily">STYLE ENGINE & PROMPT TEMPLATE</span>
+          <div class="modal-title-row">
+            <strong id="modalTitle"></strong>
+            <span class="global-tag" id="modalGlobal"></span>
+            <span class="pill amber" id="modalPromptFile"></span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="action-btn" id="modalMixBtn" style="display: none">+ Mix</button>
+          <button class="action-btn primary" id="modalUseBtn" style="display: none">Use Style →</button>
+          <button class="btn btn-ghost" id="closeModalBtn">ESC</button>
+        </div>
+      </div>
+      <div class="modal-content">
+        <canvas id="modalCanvas" width="960" height="540"></canvas>
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="modal-tab active" data-tab="prompt" id="tabPromptBtn">Prompt &amp; Example</button>
+          <button type="button" class="modal-tab" data-tab="specs" id="tabSpecsBtn">Engine Specs &amp; API</button>
+        </div>
+        <div class="prompt-panel" id="modalPromptPanel"></div>
+        <div class="spec-grid" id="modalSpecs" style="display: none"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core libs -->
+  <script src="src/lib/harness.js"></script>
+  <script src="src/lib/world-atlas.js"></script>
+  <script src="src/lib/map.js"></script>
+  <!-- All 31 style engines -->
+  <script src="src/style/manga.js"></script>
+  <script src="src/style/blueprint.js"></script>
+  <script src="src/style/voxel.js"></script>
+  <script src="src/style/music-video.js"></script>
+  <script src="src/style/product-launch.js"></script>
+  <script src="src/style/lithograph.js"></script>
+  <script src="src/style/wireframe.js"></script>
+  <script src="src/style/low-poly.js"></script>
+  <script src="src/style/flat-science.js"></script>
+  <script src="src/style/tech-glow.js"></script>
+  <script src="src/style/chalkboard-math.js"></script>
+  <script src="src/style/risograph.js"></script>
+  <script src="src/style/retro-crt.js"></script>
+  <script src="src/style/synthwave.js"></script>
+  <script src="src/style/film-noir.js"></script>
+  <script src="src/style/whiteboard.js"></script>
+  <script src="src/style/watercolor.js"></script>
+  <script src="src/style/clay-iso.js"></script>
+  <script src="src/style/editorial-map.js"></script>
+  <script src="src/style/swiss-bauhaus.js"></script>
+  <script src="src/style/news-journal.js"></script>
+  <script src="src/style/brutalist.js"></script>
+  <script src="src/style/circuit-pcb.js"></script>
+  <script src="src/style/xray-scan.js"></script>
+  <script src="src/style/pixel-rpg.js"></script>
+  <script src="src/style/ukiyoe.js"></script>
+  <script src="src/style/art-deco.js"></script>
+  <script src="src/style/origami.js"></script>
+  <script src="src/style/visual-parable.js"></script>
+  <script src="src/style/data-chart.js"></script>
+  <script src="src/style/timeline.js"></script>
+  <script src="src/style/registry.js"></script>
+
+  <script>
+    (function () {
+      const DURATION = 6.0
+      const LP_GEM = window.LOWPOLY ? LOWPOLY.geodesic(1, 0.04, 17) : null
+
+      // Dedicated live animated demo renderer for every single style in STYLE_CATALOG
+      const DEMOS = {
+        manga(ctx, W, Hh, t) {
+          H.paper(ctx, W, Hh, '#f6f1e4', 12, 0.05)
+          const p = H.clamp((t % 3) / 1.4)
+          MANGA.focusLines(ctx, W * 0.5, Hh * 0.5, 110, W * 0.7, 72)
+          ctx.fillStyle = '#fff'
+          ctx.fillRect(W * 0.14, Hh * 0.16, W * 0.72, Hh * 0.68)
+          ctx.fillStyle = '#111'
+          MANGA.inkLoop(ctx, MANGA.rrPts(W * 0.14, Hh * 0.16, W * 0.72, Hh * 0.68, 8), 5)
+          ctx.fillStyle = MANGA.tone(ctx, 0.25)
+          ctx.fillRect(W * 0.16, Hh * 0.52, W * 0.68, Hh * 0.3)
+          ctx.fillStyle = '#111'
+          ctx.font = '400 44px "Archivo Black", sans-serif'
+          ctx.textAlign = 'center'
+          ctx.textBaseline = 'middle'
+          ctx.fillText('MANGA PAGE!', W * 0.5, Hh * 0.38 - Math.sin(p * Math.PI) * 8)
+        },
+        blueprint(ctx, W, Hh, t) {
+          const S = { x0: -20, y0: -20, x1: 980, y1: 560 }
+          const cam = BP.camAt([[0, 480, 270, 0.95], [3, 500, 260, 1.08], [6, 480, 270, 0.95]], t)
+          const V = BP.view(cam, W, Hh)
+          BP.paper(ctx, V, S)
+          ctx.save(); V.apply(ctx)
+          ctx.strokeStyle = BP.INK; ctx.lineWidth = 2.4
+          ctx.strokeRect(220, 130, 520, 260)
+          ctx.beginPath(); ctx.arc(480, 260, 76, 0, Math.PI * 2); ctx.stroke()
+          ctx.fillStyle = BP.INK; ctx.font = '700 28px "Space Mono", monospace'; ctx.textAlign = 'center'
+          ctx.fillText('REV 2.4 · BLUEPRINT', 480, 110)
+          ctx.restore()
+          BP.folds(ctx, V, S, [[480, true]])
+          BP.head(ctx, W * 0.5 + Math.cos(t * 1.4) * 140, Hh * 0.5 + Math.sin(t * 1.4) * 60, W, Hh)
+          BP.finish(ctx, W, Hh, t)
+        },
+        voxel(ctx, W, Hh, t) {
+          const g = ctx.createLinearGradient(0, 0, 0, Hh)
+          g.addColorStop(0, '#ffd4a3'); g.addColorStop(1, '#fff3e2')
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hh)
+          VOXEL.setYaw(0.55 + Math.sin(t * 0.6) * 0.25)
+          const P = VOXEL.makeProj(W * 0.5, Hh * 0.62, W * 0.042)
+          const V = new Map()
+          for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) {
+            const h = (Math.abs(x) + Math.abs(y) <= 1) ? 2 : 0
+            for (let z = 0; z <= h; z++) {
+              V.set(VOXEL.K(x, y, z), { x, y, z, c: z === 2 ? [255, 115, 95] : z === 1 ? [110, 210, 170] : [235, 200, 145] })
+            }
+          }
+          VOXEL.drawVoxels(ctx, V, P, W * 0.042, { t: (t % 3) * 1.4, at: (v) => (v.z * 0.25 + (v.x + v.y + 4) * 0.04) })
+          VOXEL.vxBlockTag(ctx, W * 0.5, Hh * 0.18, 'VOXEL DIORAMA', { font: '400 22px "Silkscreen", monospace' })
+        },
+        'music-video'(ctx, W, Hh, t) {
+          const b = MV.beat(t, 124)
+          const g = ctx.createLinearGradient(0, 0, W, Hh)
+          g.addColorStop(0, '#1e0b36'); g.addColorStop(0.5, '#3b0f5c'); g.addColorStop(1, '#091b38')
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, Hh)
+          MV.drawAtmosphere(ctx, W, Hh, t, b.pulse, { particles: 24 })
+          MV.drawLyrics(ctx, W, Hh, t % 4, [{ start: 0, end: 4, section: 'CHORUS', text: 'FEEL THE BEAT', subText: '124 BPM Kinetic Sync' }], 124, b.pulse)
+        },
+        'product-launch'(ctx, W, Hh, t) {
+          const c = LAUNCH_STYLE.cam({ cx: W * 0.5, cy: Hh * 0.64, s: (W / 1280) * 0.68, yaw: -0.45 + Math.sin(t * 0.8) * 0.35, pitch: 0.36 })
+          LAUNCH_STYLE.stage(ctx, W, Hh, c, { key: 1 }, t)
+          LAUNCH_STYLE.slab(ctx, c, { key: 1, rim: 1, hover: 0.22, spec: ((t * 0.45) % 1.4) - 0.2, ring: 0.85 })
+          LAUNCH_STYLE.gradText(ctx, '60 FPS', W * 0.5, Hh * 0.22, { size: Math.round(W * 0.08), glow: 18 })
+          LAUNCH_STYLE.callout(ctx, [W * 0.56, Hh * 0.58], [W * 0.74, Hh * 0.42], 'CODE-DRIVEN', 'PURE CANVAS', H.clamp((t % 3) / 1.2))
+          LAUNCH_STYLE.finish(ctx, W, Hh, t)
+        },
+        'vintage-lithograph'(ctx, W, Hh, t) {
+          LITHO.parchment(ctx, W, Hh)
+          LITHO.banner(ctx, W * 0.5, Hh * 0.2, W * 0.6, Hh * 0.16, '1883 BROADSIDE', 'STANDARD TIME', { accent: true })
+          LITHO.ornamentRule(ctx, W * 0.5, Hh * 0.34, W * 0.55, 1)
+          LITHO.watch(ctx, W * 0.5, Hh * 0.63, Hh * 0.2, t * 0.3, t * 1.6, t * 6, 'NOON')
+          LITHO.finish(ctx, W, Hh, t)
+        },
+        wireframe(ctx, W, Hh, t) {
+          const cam = WIREFRAME.makeCam([Math.sin(t * 0.6) * 8, 22, -6 + (t % 3) * 6], 0.05, 0.14, W * 0.62, W * 0.5, Hh * 0.5)
+          WIREFRAME.sky(ctx, W, Hh, cam.horizonY)
+          WIREFRAME.sphere(ctx, W * 0.72, Hh * 0.28, Hh * 0.16, t * 0.6)
+          WIREFRAME.terrain(ctx, cam, (x, z) => Math.sin(x * 0.08) * 4 + Math.cos(z * 0.07) * 4, { step: 10, x0: -80, x1: 80, z0: 10, z1: 100 })
+          WIREFRAME.hudBox(ctx, W * 0.06, Hh * 0.1, W * 0.42, Hh * 0.22, H.clamp((t % 3) / 0.8))
+          WIREFRAME.hudTag(ctx, W * 0.27, Hh * 0.21, 'VECTOR HUD', { k: H.clamp((t % 3) / 1.0), font: '600 18px "IBM Plex Mono"' })
+          WIREFRAME.finish(ctx, W, Hh, t)
+        },
+        'low-poly'(ctx, W, Hh, t) {
+          LOWPOLY.sky(ctx, W, Hh)
+          const cam = LOWPOLY.makeCam([0, 1.5, -7.5], 0, 0.1, W * 0.65, W * 0.5, Hh * 0.54)
+          LOWPOLY.drawMesh(ctx, cam, LP_GEM, { pos: [0, 0.2, 2], scale: 2.1, rotY: t * 0.8, rotX: 0.3, color: LOWPOLY.PALETTE.coral })
+          LOWPOLY.tag(ctx, W * 0.5, Hh * 0.18, 'LOW-POLY 3D', { font: '700 22px "Inter"' })
+          LOWPOLY.arrow(ctx, [W * 0.14, Hh * 0.8], [W * 0.5, Hh * 0.7], [W * 0.86, Hh * 0.8], H.clamp((t % 3) / 1.4))
+          LOWPOLY.finish(ctx, W, Hh, t)
+        },
+        'flat-science'(ctx, W, Hh, t) {
+          FLAT_SCI.backdrop(ctx, W, Hh)
+          FLAT_SCI.starfield(ctx, W, Hh, t, { count: 45 })
+          FLAT_SCI.orbitRing(ctx, W * 0.38, Hh * 0.52, W * 0.22, Hh * 0.14, -0.22, { dotAngle: t * 1.4 })
+          FLAT_SCI.orb(ctx, W * 0.38, Hh * 0.52, Hh * 0.2, { light: FLAT_SCI.PALETTE.teal, dark: '#115e78' })
+          FLAT_SCI.statCard(ctx, W * 0.64, Hh * 0.28, W * 0.28, Hh * 0.44, '9.8', 'm/s²', { valFont: '800 44px "Inter"', labelFont: '600 18px "Inter"' })
+          FLAT_SCI.badge(ctx, W * 0.38, Hh * 0.18, 'SCIENCE', { font: '700 20px "Fredoka"', h: 38 })
+          FLAT_SCI.finish(ctx, W, Hh, t)
+        },
+        'tech-glow'(ctx, W, Hh, t) {
+          TECH_GLOW.backdrop(ctx, W, Hh)
+          TECH_GLOW.gridFloor(ctx, W, Hh, t, { horizonY: Hh * 0.6 })
+          TECH_GLOW.codeCard(ctx, W * 0.08, Hh * 0.14, W * 0.44, Hh * 0.54, 'pipeline.ts', ['render(60fps)', 'sync(audio)', 'export(mp4)'], H.clamp((t % 3) / 1.8), { font: '400 16px "IBM Plex Mono"', lineHeight: 26 })
+          TECH_GLOW.dataStream(ctx, [W * 0.52, Hh * 0.4], [W * 0.6, Hh * 0.4], [W * 0.6, Hh * 0.4], [W * 0.66, Hh * 0.4], t)
+          TECH_GLOW.glassCard(ctx, W * 0.66, Hh * 0.22, W * 0.26, Hh * 0.44)
+          TECH_GLOW.metricBar(ctx, W * 0.7, Hh * 0.48, W * 0.18, 12, 0.4 + 0.55 * (0.5 + 0.5 * Math.sin(t)), 'GPU')
+          TECH_GLOW.pill(ctx, W * 0.5, Hh * 0.84, 'TECH GLOW HUD', { font: '600 16px "IBM Plex Mono"', h: 34 })
+          TECH_GLOW.finish(ctx, W, Hh, t)
+        },
+        'chalkboard-math'(ctx, W, Hh, t) {
+          CHALK_MATH.slate(ctx, W, Hh)
+          const { toScreen } = CHALK_MATH.axes(ctx, W * 0.5, Hh * 0.54, Hh * 0.11, { xMin: -5, xMax: 5, yMin: -3, yMax: 3 })
+          CHALK_MATH.plotCurve(ctx, toScreen, (x) => Math.sin(x + t) * 1.8, -4.5, 4.5, H.clamp((t % 3) / 1.5), { color: CHALK_MATH.PALETTE.blue, glow: 8 })
+          CHALK_MATH.vector(ctx, toScreen(0, 0), toScreen(2.2, 1.6), H.clamp((t % 3) / 1.2))
+          CHALK_MATH.brace(ctx, W * 0.25, W * 0.75, Hh * 0.78, 'f(x) = sin(x)', 1, { font: '600 20px "IBM Plex Mono"' })
+          CHALK_MATH.finish(ctx, W, Hh, t)
+        },
+        risograph(ctx, W, Hh, t) {
+          RISO.paper(ctx, W, Hh)
+          RISO.halftone(ctx, W * 0.08, Hh * 0.12, W * 0.34, Hh * 0.4)
+          RISO.risoRect(ctx, W * 0.56, Hh * 0.14, W * 0.34, Hh * 0.36)
+          RISO.cutoutCard(ctx, W * 0.18, Hh * 0.3, W * 0.64, Hh * 0.48, { angle: -0.025 })
+          RISO.tapeStrip(ctx, W * 0.5, Hh * 0.3, 92, 22, -0.08)
+          RISO.highlighter(ctx, W * 0.28, Hh * 0.56, W * 0.44, 28, H.clamp((t % 3) / 1.1))
+          RISO.risoText(ctx, 'RISOGRAPH', W * 0.5, Hh * 0.48, { font: '400 42px "Archivo Black"' })
+          RISO.finish(ctx, W, Hh, t)
+        },
+        'retro-crt'(ctx, W, Hh, t) {
+          CRT.screen(ctx, W, Hh, { theme: 'green' })
+          CRT.box(ctx, W * 0.08, Hh * 0.12, W * 0.84, Hh * 0.76, 'TERMINAL // 1984')
+          CRT.typeLines(ctx, W * 0.14, Hh * 0.24, ['> BOOT KERNEL OK', '> LOAD VECTOR.SYS', '> READY_'], H.clamp((t % 3) / 1.8), t, { font: '400 28px "VT323", monospace', lineHeight: 34 })
+          CRT.bar(ctx, W * 0.14, Hh * 0.68, W * 0.72, 18, (t % 3) / 3, 'SYNC')
+          CRT.finish(ctx, W, Hh, t)
+        },
+        synthwave(ctx, W, Hh, t) {
+          const hy = Hh * 0.56
+          SYNTHWAVE.sky(ctx, W, Hh, hy)
+          SYNTHWAVE.retroSun(ctx, W * 0.5, hy - Hh * 0.08, Hh * 0.24, t)
+          SYNTHWAVE.mountains(ctx, W, hy, 84, { maxH: Hh * 0.22 })
+          SYNTHWAVE.laserGrid(ctx, W, Hh, hy, t)
+          SYNTHWAVE.chromeText(ctx, 'SYNTHWAVE', W * 0.5, Hh * 0.32, { size: Math.round(W * 0.09) })
+          SYNTHWAVE.finish(ctx, W, Hh, t)
+        },
+        'film-noir'(ctx, W, Hh, t) {
+          NOIR.backdrop(ctx, W, Hh)
+          NOIR.blinds(ctx, W, Hh, { alpha: 0.38 })
+          NOIR.evidenceCard(ctx, W * 0.14, Hh * 0.18, W * 0.58, Hh * 0.62, 'CASE #404', ['SUBJECT: ARCHIVE', 'STATUS: UNSEALED'], { font: '400 18px "IBM Plex Mono"' })
+          NOIR.redaction(ctx, W * 0.22, Hh * 0.48, W * 0.32, 24, H.clamp((t % 3) / 1.4), { reveal: true })
+          NOIR.stamp(ctx, W * 0.66, Hh * 0.62, 'NOIR', H.clamp((t % 3) / 0.6), { font: '400 32px "Archivo Black"', h: 48 })
+          NOIR.finish(ctx, W, Hh, t, { letterbox: true })
+        },
+        whiteboard(ctx, W, Hh, t) {
+          WHITEBOARD.board(ctx, W, Hh)
+          const p = H.clamp((t % 3) / 1.5)
+          WHITEBOARD.markerRect(ctx, W * 0.09, Hh * 0.22, W * 0.32, Hh * 0.36, p, { color: WHITEBOARD.PALETTE.blue })
+          WHITEBOARD.markerArrow(ctx, [W * 0.43, Hh * 0.4], [W * 0.57, Hh * 0.4], p, { color: WHITEBOARD.PALETTE.red })
+          WHITEBOARD.stickyNote(ctx, W * 0.6, Hh * 0.2, W * 0.3, Hh * 0.44, 'Idea!', { font: '400 30px "Patrick Hand"' })
+          WHITEBOARD.highlight(ctx, W * 0.12, Hh * 0.72, W * 0.5, 26, p)
+          ctx.fillStyle = WHITEBOARD.PALETTE.ink; ctx.font = '400 28px "Patrick Hand"'; ctx.textAlign = 'left'
+          ctx.fillText('Dry-erase sketch flow', W * 0.13, Hh * 0.79)
+          WHITEBOARD.finish(ctx, W, Hh, t)
+        },
+        watercolor(ctx, W, Hh, t) {
+          WATERCOLOR.paper(ctx, W, Hh)
+          WATERCOLOR.bloom(ctx, W * 0.36, Hh * 0.5, Hh * 0.26, WATERCOLOR.PALETTE.sage, { seed: 7 })
+          WATERCOLOR.bloom(ctx, W * 0.56, Hh * 0.44, Hh * 0.22, WATERCOLOR.PALETTE.terracotta, { seed: 11 })
+          const leaf = [[W * 0.32, Hh * 0.68], [W * 0.42, Hh * 0.32], [W * 0.56, Hh * 0.28], [W * 0.48, Hh * 0.66]]
+          WATERCOLOR.wash(ctx, leaf, WATERCOLOR.PALETTE.ochre)
+          WATERCOLOR.contour(ctx, leaf)
+          WATERCOLOR.plateLabel(ctx, [W * 0.52, Hh * 0.42], [W * 0.68, Hh * 0.32], 'Fig. I', 'Botanical', H.clamp((t % 3) / 1.2))
+          WATERCOLOR.finish(ctx, W, Hh, t)
+        },
+        'clay-iso'(ctx, W, Hh, t) {
+          const st = CLAY.stepT(t, 12)
+          CLAY.backdrop(ctx, W, Hh)
+          const iso = CLAY.makeIso(W * 0.46, Hh * 0.58, Hh * 0.12)
+          CLAY.clayBox(ctx, iso, -1.5, -1, 0, 1.4, 1.4, 1.2 + Math.sin(st * 2) * 0.15, CLAY.PALETTE.mint)
+          CLAY.clayBox(ctx, iso, 0.3, -0.5, 0, 1.4, 1.4, 1.8, CLAY.PALETTE.sky)
+          CLAY.claySphere(ctx, W * 0.72, Hh * 0.58 + Math.sin(st * 3) * 6, Hh * 0.12, CLAY.PALETTE.coral)
+          CLAY.clayTag(ctx, W * 0.5, Hh * 0.18, 'CLAYMATION', { font: '700 22px "Fredoka"', h: 42 })
+          CLAY.finish(ctx, W, Hh, t)
+        },
+        'editorial-map'(ctx, W, Hh, t) {
+          const th = DOC_MAP.theme('editorial')
+          ctx.fillStyle = th.ocean; ctx.fillRect(0, 0, W, Hh)
+          if (window.MAP && window.WORLD_ATLAS) {
+            const cam = MAP.makeCam(W, Hh, { lon: 45 + Math.sin(t * 0.4) * 18, lat: 24, zoom: 2.2 })
+            DOC_MAP.background(ctx, W, Hh, cam, { theme: 'editorial' })
+            DOC_MAP.land(ctx, cam, WORLD_ATLAS, { theme: 'editorial', highlight: { THA: th.accent, EGY: th.secondary } })
+            DOC_MAP.route(ctx, cam, [[32.3, 30.5], [100.5, 13.7]], H.clamp((t % 3) / 1.6), { theme: 'editorial' })
+          }
+          DOC_MAP.headline(ctx, W, 'EDITORIAL MAP', 'CARTOGRAPHY', 1, { theme: 'editorial' })
+          DOC_MAP.finish(ctx, W, Hh, t, { theme: 'editorial' })
+        },
+        'swiss-bauhaus'(ctx, W, Hh, t) {
+          SWISS.canvas(ctx, W, Hh, { cols: 8, rows: 4, margin: 24 })
+          const p = H.clamp((t % 3) / 1.1)
+          SWISS.geoBlock(ctx, 'circle', W * 0.76, Hh * 0.48, Hh * 0.46, SWISS.PALETTE.red, { prog: p })
+          SWISS.geoBlock(ctx, 'quarter', W * 0.64, Hh * 0.72, Hh * 0.34, SWISS.PALETTE.blue, { prog: p })
+          SWISS.ruleBar(ctx, 32, Hh * 0.14, W - 64, '01', 'BAUHAUS GRID', p)
+          SWISS.kineticMask(ctx, 'SWISS', 32, Hh * 0.44, p, { size: Math.round(W * 0.11) })
+          SWISS.splitFlap(ctx, W * 0.2, Hh * 0.74, 110, 62, String(1920 + Math.floor((t * 10) % 9)))
+          SWISS.finish(ctx, W, Hh, t)
+        },
+        'news-journal'(ctx, W, Hh, t) {
+          JOURNAL.page(ctx, W, Hh)
+          JOURNAL.masthead(ctx, W, 'Global Growth', 'DATA JOURNAL', '2026', { margin: 26, y: 18, font: '700 28px Georgia, serif' })
+          JOURNAL.barChart(ctx, 26, Hh * 0.42, W * 0.42, Hh * 0.4, [{ label: 'Q1', value: 32 }, { label: 'Q2', value: 54 }, { label: 'Q3', value: 78 }], H.clamp((t % 3) / 1.3))
+          JOURNAL.lineChart(ctx, W * 0.52, Hh * 0.44, W * 0.42, Hh * 0.32, [18, 26, 22, 41, 58, 72], H.clamp((t % 3) / 1.5))
+          JOURNAL.ticker(ctx, W, Hh - 34, 34, [{ sym: 'IDX', val: '4,812', delta: '+2.4%' }, { sym: 'GDP', val: '3.1%', delta: '+0.4%' }], t, { itemWidth: 230 })
+          JOURNAL.finish(ctx, W, Hh, t)
+        },
+        brutalist(ctx, W, Hh, t) {
+          BRUTAL.backdrop(ctx, W, Hh)
+          BRUTAL.marquee(ctx, W, Hh * 0.78, 36, 'HIGH RETENTION REELS', t, { angle: -0.04 })
+          BRUTAL.card(ctx, W * 0.1, Hh * 0.14, W * 0.62, Hh * 0.52, { bg: BRUTAL.PALETTE.yellow })
+          BRUTAL.wordSlam(ctx, 'STOP SCROLLING', W * 0.41, Hh * 0.36, H.clamp((t % 2.4) / 0.5), { size: Math.round(W * 0.055), color: BRUTAL.PALETTE.black })
+          BRUTAL.chunkyBar(ctx, W * 0.15, Hh * 0.5, W * 0.52, 24, (t % 3) / 3)
+          BRUTAL.sticker(ctx, W * 0.8, Hh * 0.34, Hh * 0.18, '10X!', { angle: Math.sin(t * 3) * 0.15 })
+          BRUTAL.finish(ctx, W, Hh, t)
+        },
+        'circuit-pcb'(ctx, W, Hh, t) {
+          PCB.board(ctx, W, Hh)
+          PCB.trace(ctx, [[40, Hh * 0.32], [W * 0.22, Hh * 0.32], [W * 0.28, Hh * 0.45], [W * 0.4, Hh * 0.45]], t)
+          PCB.trace(ctx, [[W * 0.6, Hh * 0.45], [W * 0.72, Hh * 0.45], [W * 0.78, Hh * 0.3], [W - 40, Hh * 0.3]], t + 0.5, { pulseColor: '#ffbe3b' })
+          PCB.chip(ctx, W * 0.38, Hh * 0.22, W * 0.24, Hh * 0.44, 'CPU-64', '60 MHZ', { pins: 5, font: '700 18px "Space Mono"' })
+          PCB.scope(ctx, W * 0.66, Hh * 0.62, W * 0.28, Hh * 0.28, (u, tt) => Math.sin(u * 18 - tt * 8) * 0.75, t)
+          PCB.finish(ctx, W, Hh, t)
+        },
+        'xray-scan'(ctx, W, Hh, t) {
+          XRAY.screen(ctx, W, Hh)
+          const hex = Array.from({ length: 6 }, (_, i) => {
+            const a = (i / 6) * Math.PI * 2 + t * 0.25
+            return [W * 0.5 + Math.cos(a) * Hh * 0.28, Hh * 0.5 + Math.sin(a) * Hh * 0.28]
+          })
+          XRAY.radiographPoly(ctx, hex)
+          XRAY.caliper(ctx, [W * 0.34, Hh * 0.24], [W * 0.66, Hh * 0.24], '64.2 mm', H.clamp((t % 3) / 1.2))
+          XRAY.scanBeam(ctx, W, Hh, ((t * 110) % Hh))
+          XRAY.dicomHud(ctx, W, Hh, { margin: 18 })
+          XRAY.finish(ctx, W, Hh, t)
+        },
+        'pixel-rpg'(ctx, W, Hh, t) {
+          PIXEL.ditherSky(ctx, W, Hh, { palette: 'snes', pixelSize: 8 })
+          const heart = ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...']
+          PIXEL.sprite(ctx, W * 0.14, Hh * 0.16, heart, { '#': '#ff5268' }, 6)
+          PIXEL.statBar(ctx, W * 0.32, Hh * 0.2, W * 0.54, 24, 0.35 + 0.6 * (0.5 + 0.5 * Math.sin(t)), 'XP LEVEL 99')
+          PIXEL.dialogBox(ctx, W * 0.08, Hh * 0.48, W * 0.84, Hh * 0.42, ['A WILD EXPLAINER', 'APPEARED AT 60 FPS!'], H.clamp((t % 3) / 1.6), t, { speaker: 'HERO', font: '400 20px "Silkscreen"', lineHeight: 30 })
+          PIXEL.finish(ctx, W, Hh)
+        },
+        ukiyoe(ctx, W, Hh, t) {
+          UKIYOE.bokashiSky(ctx, W, Hh)
+          UKIYOE.cloudBand(ctx, W * 0.1, Hh * 0.16, W * 0.32, 26)
+          UKIYOE.waveBand(ctx, W, Hh * 0.66, 18, t, { color: UKIYOE.PALETTE.indigo })
+          UKIYOE.waveBand(ctx, W, Hh * 0.78, 22, t * 1.3, { color: UKIYOE.PALETTE.prussian, offset: 1.8 })
+          UKIYOE.cartouche(ctx, W * 0.62, Hh * 0.14, W * 0.28, Hh * 0.34, 'UKIYOE', 'EDO 1831', { font: '700 22px Georgia, serif' })
+          UKIYOE.hanko(ctx, W * 0.14, Hh * 0.76, 44, '波', H.clamp((t % 3) / 0.8))
+          UKIYOE.finish(ctx, W, Hh, t)
+        },
+        'art-deco'(ctx, W, Hh, t) {
+          DECO.backdrop(ctx, W, Hh, { emerald: true })
+          DECO.sunburst(ctx, W * 0.5, Hh * 0.52, W * 0.55, t)
+          DECO.shimmer(ctx, W, Hh, t, { count: 28 })
+          DECO.decoFrame(ctx, W, Hh, { margin: 20, step: 14 })
+          DECO.goldText(ctx, 'ART DECO', W * 0.5, Hh * 0.44, { size: Math.round(W * 0.095) })
+          DECO.divider(ctx, W * 0.5, Hh * 0.62, W * 0.46, H.clamp((t % 3) / 1.0))
+          DECO.finish(ctx, W, Hh, t)
+        },
+        origami(ctx, W, Hh, t) {
+          ORIGAMI.backdrop(ctx, W, Hh)
+          ORIGAMI.paperLayer(ctx, W, Hh, Hh * 0.72, 7, ORIGAMI.PALETTE.indigo, { amp: 60, seed: 3 })
+          ORIGAMI.paperLayer(ctx, W, Hh, Hh * 0.84, 6, ORIGAMI.PALETTE.teal, { amp: 50, seed: 9 })
+          ORIGAMI.foldEmblem(ctx, W * 0.5, Hh * 0.36, Hh * 0.22, ORIGAMI.PALETTE.coral, 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.4)))
+          ORIGAMI.foldBanner(ctx, W * 0.5, Hh * 0.7, W * 0.56, 48, 'ORIGAMI', { font: '800 26px "Inter"' })
+          ORIGAMI.finish(ctx, W, Hh, t)
+        },
+        'visual-parable'(ctx, W, Hh, t) {
+          const L = PARABLE.stageLayout(W, Hh)
+          const rainAmt = 0.5 + 0.5 * Math.sin(t * 0.9)
+          const aura = 1 - rainAmt * 0.65
+          PARABLE.beginStage(ctx, W, Hh, { x: 480, y: 600, zoom: 1.05 }, L)
+          PARABLE.nightSky(ctx, t, { rainIntensity: rainAmt, stars: 55 })
+          PARABLE.twoTierSlope(ctx, { rainIntensity: rainAmt })
+          const b = PARABLE.boulder(ctx, 260, PARABLE.slopeY(260, 'lower'), 78, { harness: true, shake: 0.7, t })
+          const smiling = (t % 3.2) > 2.1
+          const leo = PARABLE.character(ctx, {
+            x: 470,
+            y: PARABLE.slopeY(470, 'lower'),
+            scale: 1.05,
+            role: 'protagonist',
+            archetype: 'leo',
+            aura,
+            pose: smiling ? 'waving' : 'pulling',
+            expression: smiling ? 'maskSmile' : 'strained',
+            t,
+          })
+          PARABLE.rope(ctx, b.anchorRight, leo.shoulder, { slack: 0, t })
+          PARABLE.rain(ctx, t, rainAmt, { count: 70 })
+          PARABLE.endStage(ctx, W, Hh, L)
+          PARABLE.header(ctx, W, Hh, L, { handle: '@code-motion', sign: 'leo', title: 'LEO' })
+          PARABLE.thesisReveal(ctx, W, Hh, L, [{ text: 'TOO PROUD TO ASK. FIRST TO GIVE.', at: 0, size: 20 }], t)
+        },
+        'data-chart'(ctx, W, Hh, t) {
+          const L = STATS.layout(W, Hh)
+          STATS.canvas(ctx, W, Hh)
+          const frames = [
+            { t: 0, values: { Tokyo: 120, Delhi: 90, Shanghai: 105, 'São Paulo': 80, Cairo: 60 } },
+            { t: 1.5, values: { Tokyo: 128, Delhi: 125, Shanghai: 118, 'São Paulo': 86, Cairo: 79 } },
+            { t: 3, values: { Tokyo: 131, Delhi: 158, Shanghai: 129, 'São Paulo': 90, Cairo: 99 } },
+          ]
+          const tt = t % 4
+          STATS.title(ctx, L, 'DATA CHART', 'Bar race · rank swaps', H.clamp(tt / 0.6))
+          STATS.barRace(ctx, L.plot, frames, tt, { top: 5, highlight: 'Delhi', period: (x) => String(2000 + Math.min(30, Math.floor(x * 10))) })
+          STATS.sourceNote(ctx, L, 'Illustrative data', { size: 14 })
+          STATS.finish(ctx, W, Hh, t)
+        },
+        timeline(ctx, W, Hh, t) {
+          // Card-sized: no headline (the card badges cover the top), the rule a little below centre.
+          TIMELINE.canvas(ctx, W, Hh)
+          const tt = t % 6
+          const full = TIMELINE.range(1950, 2025)
+          const s = Math.round(Hh * 0.05)
+          const track = { x: W * 0.05, y: Hh * 0.56, w: W * 0.9, h: 0, room: Hh * 0.42 }
+          TIMELINE.eras(ctx, track, full, [{ from: 1957, to: 1975, label: 'Space race' }, { from: 1998, to: 2025, label: 'Reuse' }], H.clamp(tt / 0.8), { eventSize: s })
+          TIMELINE.axis(ctx, track, full, H.clamp(tt / 0.8), { size: Math.round(s * 0.8), eventSize: s, maxTicks: 6 })
+          const now = 1950 + H.clamp((tt - 0.6) / 4.4) * 75
+          TIMELINE.events(ctx, track, full, [
+            { date: '1957-10-04', label: 'Sputnik 1', sub: 'First satellite' },
+            { date: '1969-07-20', label: 'Apollo 11', sub: 'Moon landing', highlight: true },
+            { date: '1998-11-20', label: 'ISS', sub: 'First module' },
+            { date: '2015-12-21', label: 'Falcon 9', sub: 'Booster lands' },
+          ], now, { size: s, cardWidth: W * 0.24 })
+          TIMELINE.playhead(ctx, track, full, now, { size: Math.round(s * 0.8) })
+          TIMELINE.finish(ctx, W, Hh, t)
+        },
+        'satellite-mapcast'(ctx, W, Hh, t) {
+          // Simulated 3D satellite globe + DOC_MAP telemetry HUD
+          const bg = ctx.createRadialGradient(W * 0.5, Hh * 0.48, Hh * 0.08, W * 0.5, Hh * 0.5, W * 0.65)
+          bg.addColorStop(0, '#0c233a')
+          bg.addColorStop(0.65, '#071220')
+          bg.addColorStop(1, '#03070d')
+          ctx.fillStyle = bg
+          ctx.fillRect(0, 0, W, Hh)
+          const r = Hh * 0.36
+          const cx = W * 0.5
+          const cy = Hh * 0.52
+          ctx.save()
+          ctx.beginPath()
+          ctx.arc(cx, cy, r, 0, Math.PI * 2)
+          ctx.clip()
+          const ocean = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.1, cx, cy, r)
+          ocean.addColorStop(0, '#164e63')
+          ocean.addColorStop(0.7, '#0c2a44')
+          ocean.addColorStop(1, '#051120')
+          ctx.fillStyle = ocean
+          ctx.fillRect(cx - r, cy - r, r * 2, r * 2)
+          const lon = 95 + Math.sin(t * 0.7) * 28
+          const cam = MAP.makeCamera({ lon, lat: 18, zoom: 1.9, W, H: Hh })
+          MAP.graticule(ctx, cam, { step: 20, stroke: 'rgba(56,189,248,0.14)', lw: 0.8 })
+          MAP.land(ctx, cam, { fill: '#1f4e3d', stroke: '#34d399', lw: 0.9 })
+          MAP.highlight(ctx, cam, ['THA', 'JPN', 'IND'], { fill: 'rgba(251,191,36,0.45)', stroke: '#fbbf24', lw: 1.4 })
+          MAP.route(ctx, cam, [100.5, 13.75], [139.69, 35.68], H.clamp((t % 3) / 1.8), {
+            stroke: '#38bdf8',
+            lw: 2.2,
+            glow: 'rgba(56,189,248,0.6)',
+          })
+          ctx.restore()
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)'
+          ctx.lineWidth = 2
+          ctx.beginPath()
+          ctx.arc(cx, cy, r, 0, Math.PI * 2)
+          ctx.stroke()
+          ctx.fillStyle = 'rgba(11, 13, 16, 0.82)'
+          ctx.fillRect(14, 14, W * 0.54, 28)
+          ctx.strokeStyle = 'rgba(56,189,248,0.45)'
+          ctx.strokeRect(14, 14, W * 0.54, 28)
+          ctx.fillStyle = '#38bdf8'
+          ctx.font = '700 11px "IBM Plex Mono"'
+          ctx.fillText('MAPCAST · 3D SATELLITE + CHOROPLETH HUD', 22, 32)
+        },
+      }
+
+      const EXTRA_PROMPT_STYLES = [
+        {
+          id: 'satellite-mapcast',
+          name: 'Satellite / Globe Mapcast',
+          family: 'Print & Editorial',
+          global: 'DOC_MAP',
+          source: 'prompt',
+          file: 'src/lib/clips.ts',
+          prompt: 'prompts/satellite-mapcast.md',
+          fonts: ['Archivo Black', 'Inter', 'IBM Plex Mono'],
+          sounds: ['whoosh', 'tick', 'pop', 'ding', 'stamp'],
+          summary: 'Hybrid 3D satellite globe dives, flag tours, and choropleth MP4 clips via mapcast layered cleanly under Canvas 2D documentary telemetry HUD.',
+        },
+      ]
+
+      const STYLE_EXAMPLES = {
+        manga: {
+          title: 'How 1 Slash Command Turns Code Into a 60fps Video',
+          hook: 'Stop dragging keyframes — ink panels, speed lines & speech bubbles directly from code.',
+          prompt: 'Make a 35s 9:16 Manga Page explainer using prompts/voiceover-video-prompts.md (window.MANGA). Beat 1: explosive focusLines hook on "NO TIMELINE". Beat 2–4: comic panel gutters with halftone screentones comparing manual editing vs deterministic Canvas code. Beat 5: speech-bubble punchline + stamp CTA.',
+        },
+        blueprint: {
+          title: 'How a Zipper Locks 100 Teeth in 0.4 Seconds',
+          hook: 'Every single jacket zipper is a microscopic wedge cam engineered to never split backward.',
+          prompt: 'Make a 40s 9:16 Engineering Blueprint explainer using prompts/blueprint.md (window.BP). Draw an orthographic cyanotype cutaway of a zipper slider wedge guiding angled teeth into interlock, with animated plotter head dimensions, fold creases, and a seamless loop return.',
+        },
+        voxel: {
+          title: 'Why Concrete Cities Trap 7°C More Heat Than Forests',
+          hook: 'Drop one asphalt block into an isometric city and watch the urban heat island ignite.',
+          prompt: 'Make a 45s Voxel Diorama explainer using prompts/voxel-diorama.md (window.VOXEL). Build a falling-cube isometric city diorama that transforms beat-by-beat from dark concrete blocks radiating red heat into green rooftop gardens and shaded tree canopies.',
+        },
+        'music-video': {
+          title: 'Eternal Horizon — 128 BPM Kinetic Lyric Visualizer',
+          hook: 'Every bass drop locks equalizer bars, atmospheric particles, and kinetic lyrics to the exact BPM.',
+          prompt: 'Make a 60s 9:16 Kinetic Music Video using prompts/suno-music-video-prompt.md (window.MV). Sync lyrics.json to 128 BPM with slow Ken Burns background art, reactive equalizer bars on downbeats, atmospheric particles, and bold chorus word slams.',
+        },
+        'product-launch': {
+          title: 'Introducing Code-Motion v2: Zero-Timeline Video Engine',
+          hook: 'One glossy hardware reveal, live orbiting specs, and a dramatic light-sweep finale.',
+          companions: ['prompts/product-launch.md'],
+          prompt: 'Make a 35s Product Launch Reveal keynote using prompts/product-launch-keynote.md (window.LAUNCH_STYLE). Open with a rim-lit beveled hardware slab rotating in orbit camera, reveal 3 gradient metric callouts ("60 FPS", "28 ENGINES", "0 EDITORS"), and close with a sweeping specular wipe.',
+        },
+        'vintage-lithograph': {
+          title: '1883: The Day Railroads Invented Time Zones',
+          hook: 'Before noon on November 18, 1883, the United States ran on 144 conflicting local times.',
+          prompt: 'Make a 50s Vintage Lithograph documentary using prompts/vintage-lithograph.md (window.LITHO). Use aged Victorian parchment, double engraved borders, cross-hatched pocket watches ticking out of sync, ribbon banners, and a broadside proclamation of Standard Railway Time.',
+        },
+        wireframe: {
+          title: 'How 1 Forgotten Server Lost $440M in 45 Minutes',
+          hook: 'One stale deployment flag woke up dead 2003 trading code — burning $163,000 every second.',
+          prompt: 'Make a 40s Hidden-Line Wireframe post-mortem using prompts/wireframe.md (window.WIREFRAME). Render a deep-navy 3D perspective wireframe terrain and server rack grid with tactical cyan HUD telemetry, an error glitch spike on Server #8, and a real-time loss counter.',
+        },
+        'low-poly': {
+          title: 'Why a 16-Character Password Outlives the Universe',
+          hook: 'Every extra character multiplies brute-force geometry exponentially until GPUs hit a wall.',
+          prompt: 'Make a 35s Low-Poly Faceted explainer using prompts/low-poly.md (window.LOWPOLY). Use flat-shaded 3D faceted geodesic crystals, directional lighting shifts, chamfered stat tags, and expanding polyhedral entropy shields showing crack time jumping from 2 seconds to 10^14 years.',
+        },
+        'flat-science': {
+          title: 'Why Bangkok PM2.5 Spikes Every December',
+          hook: 'Cold winter air traps an invisible thermal lid 300 meters over the city — locking smog at street level.',
+          prompt: 'Make a 45s Flat-Vector Science explainer using prompts/flat-science.md (window.FLAT_SCI). Use Kurzgesagt-style cosmic/atmospheric gradients, outline-free rim-lit air-mass orbs, an animated temperature-inversion lid diagram, stat cards, and crisp iris wipes.',
+        },
+        'tech-glow': {
+          title: 'How Vector Search Finds Meaning Inside PostgreSQL',
+          hook: 'SQL used to match exact words — now IVF + RaBitQ indexes search 1,536-dimensional meaning in 4ms.',
+          prompt: 'Make a 45s Tech Glow HUD explainer using prompts/tech-glow.md (window.TECH_GLOW). Build a dark obsidian perspective floor grid, glowing neon data pipes streaming query embeddings into glassmorphism index cards, and a live SQL code window with sub-5ms latency metrics.',
+        },
+        'chalkboard-math': {
+          title: 'Why Sonar Can’t See a Submarine Below the Thermocline',
+          hook: 'Temperature shifts bend sound waves like a prism — carving out an invisible underwater shadow zone.',
+          prompt: 'Make a 45s Chalkboard / Manim Math explainer using prompts/chalkboard-math.md (window.CHALK_MATH). Plot depth vs. sound-speed axes on mathematical slate, trace Snell’s Law ray curves bending away from the thermocline layer, and highlight the shadow zone with animated chalk braces.',
+        },
+        risograph: {
+          title: 'Why $99 Feels Half the Price of $100',
+          hook: 'Your brain locks onto the left digit in 180 milliseconds — boosting checkout conversion by 24%.',
+          prompt: 'Make a 40s Paper Cutout / Risograph editorial explainer using prompts/risograph.md (window.RISO). Layer cream paper stock with offset spot-ink misregistration, halftone cutout price cards, animated yellow highlighter sweeps over MIT behavioral study numbers, and tactile tape strips.',
+        },
+        'retro-crt': {
+          title: 'Why Computers Dread January 19, 2038 (Y2K38 Bug)',
+          hook: 'At 03:14:07 UTC, every signed 32-bit Unix clock hits 2,147,483,647 — and flips back to 1901.',
+          prompt: 'Make a 40s Retro CRT / Terminal explainer using prompts/retro-crt.md (window.CRT). Render a phosphor-green CRT monitor with scanlines, live ticking Unix epoch typewriter stream, ASCII binary bit-overflow bars, and a dramatic RGB chromatic sync-tear right at rollover.',
+        },
+        synthwave: {
+          title: 'How 1980s Arcade Hardware Faked 3D With 2D Sprites',
+          hook: 'Zero polygons, 8 MHz CPU — OutRun scaled 2D road slices 60 times a second to fool your eyes.',
+          prompt: 'Make a 40s Synthwave Neon explainer using prompts/synthwave.md (window.SYNTHWAVE). Open on a sliced retro sun over a scrolling neon laser grid and mountain silhouettes, break down pseudo-3D scanline road scaling inside glowing neon boxes, and stamp chrome typography callouts.',
+        },
+        'film-noir': {
+          title: 'The 2008 Subprime Memo Nobody Read Until It Was Too Late',
+          hook: 'Stamped AAA on Monday. Worthless by Friday. Inside the redacted dossier that broke global banks.',
+          prompt: 'Make a 50s Film Noir Documentary using prompts/film-noir.md (window.NOIR). Stage high-contrast chiaroscuro Venetian blind shadows, sliding classified dossier cards, animated black redaction bars peeling back key dates, loud rubber stamps ("AAA RATED"), and subtle 16mm grain.',
+        },
+        whiteboard: {
+          title: 'System Design in 45 Seconds: Why Load Balancers Need Health Checks',
+          hook: 'Sketch three servers on a dry-erase board — kill one — and watch traffic reroute automatically.',
+          prompt: 'Make a 45s Whiteboard Marker explainer using prompts/whiteboard.md (window.WHITEBOARD). Hand-draw client, load balancer, and 3 server boxes with jittered marker strokes, swipe chisel-tip highlighter over healthy latency paths, slap a red sticky note on a crashed node, and wipe clean with a felt eraser.',
+        },
+        watercolor: {
+          title: 'How Mangrove Roots Cut Tsunami Wave Energy by 70%',
+          hook: 'Beneath the muddy tide sits a living lattice of tangled roots engineered to break open-ocean force.',
+          prompt: 'Make a 45s Watercolor / Botanical Wash explainer using prompts/watercolor.md (window.WATERCOLOR). Paint on natural-history cotton paper with plate marks, translucent wet-edge watercolor blooms forming coastal mangroves, copperplate ink wave-attenuation contours, and crisp specimen labels.',
+        },
+        'clay-iso': {
+          title: 'How a 15-Minute Neighborhood Cuts Commutes in Half',
+          hook: 'Rebuild one car-choked block with pastel clay homes, transit stops, and pocket parks.',
+          prompt: 'Make a 45s Claymation / Isometric Pastel explainer using prompts/clay-iso.md (window.CLAY). Arrange tactile pastel plasticine buildings and trees with soft floor ambient-occlusion shadows, subtle 12fps stop-motion stepping, and pillowy clay metric tags showing walk-time drops.',
+        },
+        'editorial-map': {
+          title: 'Why 12% of World Trade Flows Through a 193km Ditch',
+          hook: 'Block one narrow canal in Egypt and global container ships suddenly detour 10 extra days around Africa.',
+          prompt: 'Make a 45s Editorial Documentary Map using prompts/editorial-map.md (window.DOC_MAP + window.MAP). Use offline Natural Earth vector cartography with log-zoom camera keyframes from Europe to the Red Sea, hatched chokepoint highlights, animated great-circle shipping routes, and anchored stat callouts.',
+        },
+        'swiss-bauhaus': {
+          title: '3 Design Grid Rules Every Swiss Poster Still Uses Today',
+          hook: 'One asymmetric column grid, primary Bauhaus geometry, and zero wasted pixels.',
+          prompt: 'Make a 35s Swiss Grid / Bauhaus Kinetic explainer using prompts/swiss-bauhaus.md (window.SWISS). Lock typography onto a crisp modular poster grid, animate bold red/yellow/blue geometric primitives, reveal headlines through kinetic type masks, and tick key ratios on a mechanical split-flap counter.',
+        },
+        'news-journal': {
+          title: '400 Years of Market Bubbles Follow the Exact Same Curve',
+          hook: 'From 1637 tulips to 2000 dot-coms, normalized price charts stack into one eerie Minsky peak.',
+          prompt: 'Make a 45s Financial Data Journal explainer using prompts/news-journal.md (window.JOURNAL). Style as an FT/Economist salmon broadsheet with editorial masthead, animated multi-era comparison line charts, bar callouts, and a live scrolling market ticker along the bottom edge.',
+        },
+        brutalist: {
+          title: 'What Happens in 0.08 Seconds When You Tap "Buy"',
+          hook: '1 TAP. 47 SERVERS. 80 MILLISECONDS. Here is why your card never charges twice.',
+          prompt: 'Make a 35s 9:16 Neo-Brutalist Social Reel using prompts/brutalist.md (window.BRUTAL). Open frame 0 with elastic word-slam titles on dotted off-white canvas, jet-black 4px offset cards in acid lime & hot magenta, tilted scrolling marquee tapes, spiky starburst latency stickers, and chunky progress bars.',
+        },
+        'circuit-pcb': {
+          title: 'How a 3nm Chip Moves Data Faster Than a Blink',
+          hook: 'Zoom onto an emerald solder-mask board — watch clock pulses race across 45-degree copper traces.',
+          prompt: 'Make a 45s Circuit PCB / Hardware Schematic explainer using prompts/circuit-pcb.md (window.PCB). Draw an emerald solder-mask PCB with 45-degree copper traces, gold vias, labeled IC chip packages, traveling signal pulses synchronizing clock cycles, and a live bottom oscilloscope trace.',
+        },
+        'xray-scan': {
+          title: 'Inside a Lithium-Ion Battery Thermal Runaway',
+          hook: 'Swipe a FLIR thermal beam across a swollen cell to watch a 1mm separator tear reach 600°C.',
+          prompt: 'Make a 45s Medical X-Ray / Thermal Scan explainer using prompts/xray-scan.md (window.XRAY). Render translucent ice-cyan radiograph layers of battery anode/cathode coils, sweep a FLIR ironbow thermal scan beam exposing the internal short circuit, and lock precision caliper + DICOM telemetry overlays.',
+        },
+        'pixel-rpg': {
+          title: 'How 16-Bit RPGs Packed 40-Hour Worlds Into 4 Megabytes',
+          hook: 'Your phone photo is bigger than Chrono Trigger — here is the tile-map compression trick that made it fit.',
+          prompt: 'Make a 45s Pixel Art / 16-Bit RPG explainer using prompts/pixel-rpg.md (window.PIXEL). Render a Bayer-dithered retro sky, crisp bitmap tile sprites, double-bordered RPG dialog boxes revealing memory-budget numbers, pixel HP/VRAM stat bars, and classic pixel-dither scene wipes.',
+        },
+        ukiyoe: {
+          title: 'How 1830s Edo Woodblock Prints Invented Flat Graphic Design',
+          hook: 'Before vectors existed, Hokusai carved separate cherrywood blocks for every color gradient.',
+          prompt: 'Make a 45s Ukiyo-e Woodblock Print explainer using prompts/ukiyoe.md (window.UKIYOE). Layer fibrous washi paper with bokashi twilight gradients, curling scalloped waves, vertical title cartouches breaking down woodblock color-plate registration, and a crisp vermilion hanko seal stamp.',
+        },
+        'art-deco': {
+          title: 'Why the 1929 Empire State Building Was Built in Just 410 Days',
+          hook: 'Obsidian, brushed gold, and steel beams delivered hot from the foundry in an assembly-line skyscraper sprint.',
+          prompt: 'Make a 45s Art Deco / Golden Luxury explainer using prompts/art-deco.md (window.DECO). Frame the scene with stepped geometric Deco corners on obsidian/emerald backdrop, radiating metallic gold sunbursts, golden typography milestones ("4.5 FLOORS / WEEK"), and champagne shimmer.',
+        },
+        origami: {
+          title: 'How Japanese Origami Folded a 6.5-Meter Space Telescope Into a Rocket',
+          hook: 'The James Webb mirror was too wide for any rocket — until Miura-ori paper folding unlocked space.',
+          prompt: 'Make a 45s Origami / Layered Papercraft explainer using prompts/origami.md (window.ORIGAMI). Render matte cardstock layers with crisp multi-facet origami folds, directional cast shadows, stacked parallax ridges, and an unfolding geometric mirror emblem expanding from stowed to deployed.',
+        },
+        'visual-parable': {
+          title: 'Leo — Too Proud to Ask, First to Give',
+          hook: 'A 26-second wordless music-scored 2D parable where a glowing lion-maned figure hides their pain until someone else needs help.',
+          prompt: 'Make a 26s 9:16 Visual Parable short using prompts/visual-parable.md (window.PARABLE). Keep the first 80% pure pantomime on a two-tier starry hillside with snap-cut facial states, dimming aura, rain escalation, and an emotional felt-piano + rain score — then land a 3-line thesis cascade and glowing hand-drawn curved arrow CTA.',
+        },
+        'data-chart': {
+          title: 'The World’s Biggest City Is About to Change',
+          hook: 'Eight megacities race from 2018 to 2030 on UN data. By 2028, Delhi has passed Tokyo.',
+          prompt: 'Make a 40s Data Chart explainer using prompts/data-chart.md (window.STATS). Open on a count-up hero stat, run a keyframed bar race where rows slide on every rank swap and the axis rescales smoothly, then land on a leaderboard with movement arrows and a sourced footnote.',
+        },
+        timeline: {
+          title: 'Firsts in Orbit: From Sputnik to Landing Boosters',
+          hook: 'Seventy years of spaceflight on one ruler, then a day counter for every day humans have lived in orbit.',
+          prompt: 'Make a 40s Timeline explainer using prompts/timeline.md (window.TIMELINE). Draw the dated rule, run the playhead so each first pops off it on cue with shaded eras behind, roll an odometer day counter for continuous ISS occupation, and close on a Saturn V vs Falcon Heavy versus board with a source line.',
+        },
+        'satellite-mapcast': {
+          title: 'Asia’s $28.8T Economic Engine From Orbit',
+          hook: 'Dive from 3D satellite orbit into Tokyo, Mumbai, and Bangkok — overlaying live GDP choropleth data.',
+          prompt: 'Make a 35s Satellite / Globe Mapcast documentary using prompts/satellite-mapcast.md (mapcast CLI + window.DOC_MAP). Write maps.json for a 3D globe dive, 3-city fly tour, and GDP choropleth MP4 clips, then layer crisp Canvas 2D telemetry callouts and satellite attribution cleanly on top.',
+        },
+      }
+
+      const catalog = [...(window.STYLE_CATALOG || []), ...EXTRA_PROMPT_STYLES]
+      const grid = document.getElementById('grid')
+      const countPill = document.getElementById('countPill')
+      const searchInput = document.getElementById('searchInput')
+      const familyFilters = document.getElementById('familyFilters')
+      const playBtn = document.getElementById('playBtn')
+      const timeSlider = document.getElementById('timeSlider')
+      const timeLabel = document.getElementById('timeLabel')
+      const modalBackdrop = document.getElementById('modalBackdrop')
+      const modalCanvas = document.getElementById('modalCanvas')
+      const modalFamily = document.getElementById('modalFamily')
+      const modalTitle = document.getElementById('modalTitle')
+      const modalGlobal = document.getElementById('modalGlobal')
+      const modalPromptFile = document.getElementById('modalPromptFile')
+      const modalPromptPanel = document.getElementById('modalPromptPanel')
+      const modalSpecs = document.getElementById('modalSpecs')
+      const tabPromptBtn = document.getElementById('tabPromptBtn')
+      const tabSpecsBtn = document.getElementById('tabSpecsBtn')
+      const modalUseBtn = document.getElementById('modalUseBtn')
+      const modalMixBtn = document.getElementById('modalMixBtn')
+      const closeModalBtn = document.getElementById('closeModalBtn')
+
+      const hasHttpOrigin = Boolean(window.location.origin && window.location.origin !== 'null')
+      const isStudioEmbed =
+        new URLSearchParams(window.location.search).get('embed') === 'studio' &&
+        hasHttpOrigin &&
+        window.parent !== window
+      const studioOrigin = hasHttpOrigin ? window.location.origin : ''
+      const mixedStyleIds = new Set()
+      const promptCache = new Map()
+      let projectsByStyle = {}
+      let activeModalTab = 'prompt'
+
+      if (isStudioEmbed) {
+        document.body.classList.add('studio-embed')
+        if (modalUseBtn) modalUseBtn.style.display = ''
+        if (modalMixBtn) modalMixBtn.style.display = ''
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;')
+      }
+
+      function notifyStudio(payload) {
+        if (!isStudioEmbed || !studioOrigin || !window.parent || window.parent === window) return
+        try {
+          window.parent.postMessage(payload, studioOrigin)
+        } catch {}
+      }
+
+      async function copyText(text, btn) {
+        const orig = btn ? btn.textContent : ''
+        try {
+          await navigator.clipboard.writeText(text)
+          if (btn) {
+            btn.textContent = '✓ Copied'
+            setTimeout(() => { btn.textContent = orig }, 1500)
+          }
+        } catch {
+          if (btn) {
+            btn.textContent = 'Copy Failed'
+            setTimeout(() => { btn.textContent = orig }, 1500)
+          }
+        }
+      }
+
+      function getExampleFor(entry) {
+        return STYLE_EXAMPLES[entry.id] || {
+          title: `${entry.name} Explainer Example`,
+          hook: entry.summary,
+          prompt: `Make a 40s animated explainer in "${entry.name}" style using ${entry.prompt} (window.${entry.global}).`,
+        }
+      }
+
+      function getProjectsFor(styleId) {
+        const list = projectsByStyle[styleId]
+        return Array.isArray(list) ? list : []
+      }
+
+      function renderProjectChips(container, styleId) {
+        if (!container) return
+        const list = getProjectsFor(styleId)
+        container.innerHTML = ''
+        if (list.length === 0) {
+          container.style.display = 'none'
+          return
+        }
+        container.style.display = 'flex'
+        list.slice(0, 3).forEach((proj) => {
+          const btn = document.createElement('button')
+          btn.type = 'button'
+          btn.className = 'project-chip'
+          btn.title = `${proj.title || proj.id}${proj.hasMp4 ? ' (Rendered MP4)' : ''}`
+          btn.textContent = `${proj.hasMp4 ? '▶ ' : '◆ '}${proj.id}`
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation()
+            if (isStudioEmbed) {
+              notifyStudio({ type: 'code-motion:open-project', projectId: proj.id })
+            }
+          })
+          container.appendChild(btn)
+        })
+        if (list.length > 3) {
+          const more = document.createElement('span')
+          more.className = 'pill'
+          more.textContent = `+${list.length - 3} more`
+          container.appendChild(more)
+        }
+      }
+
+      async function loadPromptMarkdown(promptPath) {
+        if (!promptPath) return null
+        if (promptCache.has(promptPath)) return promptCache.get(promptPath)
+        const fileName = promptPath.split('/').pop()
+        if (!fileName || !hasHttpOrigin) return null
+        try {
+          const res = await fetch(`prompts/${encodeURIComponent(fileName)}`, { cache: 'no-store' })
+          if (!res.ok) return null
+          const text = await res.text()
+          promptCache.set(promptPath, text)
+          return text
+        } catch {
+          return null
+        }
+      }
+
+      let activeFamily = 'All'
+      let query = ''
+      let playing = true
+      let simT = 1.5
+      let lastTs = performance.now()
+      let activeModalStyle = null
+      const cards = []
+
+      const families = ['All', ...Array.from(new Set(catalog.map((s) => s.family)))]
+      families.forEach((fam) => {
+        const b = document.createElement('button')
+        b.className = 'chip' + (fam === 'All' ? ' active' : '')
+        b.textContent = fam
+        b.addEventListener('click', () => {
+          activeFamily = fam
+          familyFilters.querySelectorAll('.chip').forEach((el) => el.classList.toggle('active', el.textContent === fam))
+          applyFilters()
+        })
+        familyFilters.appendChild(b)
+      })
+
+      catalog.forEach((entry) => {
+        const ex = getExampleFor(entry)
+        const card = document.createElement('article')
+        card.className = 'card'
+
+        const canvasWrap = document.createElement('div')
+        canvasWrap.className = 'card-canvas-wrap'
+        const cv = document.createElement('canvas')
+        cv.width = 480
+        cv.height = 270
+        canvasWrap.appendChild(cv)
+
+        const badgeRow = document.createElement('div')
+        badgeRow.className = 'card-badge-row'
+        badgeRow.innerHTML = `
+          <span class="pill">${escapeHtml(entry.family)}</span>
+          <span class="pill cyan">window.${escapeHtml(entry.global)}</span>
+        `
+        canvasWrap.appendChild(badgeRow)
+        card.appendChild(canvasWrap)
+
+        const body = document.createElement('div')
+        body.className = 'card-body'
+        body.innerHTML = `
+          <div class="card-head">
+            <span class="card-title">${escapeHtml(entry.name)}</span>
+          </div>
+          <div class="meta-row">
+            <span class="prompt-tag">${escapeHtml(entry.prompt)}</span>
+            <span>${escapeHtml(entry.source)}</span>
+          </div>
+          <p class="summary">${escapeHtml(entry.summary)}</p>
+          <div class="example-box">
+            <div class="example-box-head">
+              <span>Example Concept</span>
+              <span style="color: var(--accent-amber)">Prompt Ready</span>
+            </div>
+            <div class="example-title">${escapeHtml(ex.title)}</div>
+            <div class="example-hook">${escapeHtml(ex.hook)}</div>
+            <div class="project-chips" data-role="project-chips" style="display: none"></div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="action-btn amber" data-action="prompt">Prompt &amp; Example</button>
+            <button type="button" class="action-btn primary studio-only" data-action="use">Use Style →</button>
+            <button type="button" class="action-btn studio-only" data-action="mix">+ Mix</button>
+          </div>
+        `
+        const projectChipsEl = body.querySelector('[data-role="project-chips"]')
+        const promptBtn = body.querySelector('[data-action="prompt"]')
+        const useBtn = body.querySelector('[data-action="use"]')
+        const mixBtn = body.querySelector('[data-action="mix"]')
+        if (promptBtn) {
+          promptBtn.addEventListener('click', (e) => {
+            e.stopPropagation()
+            openModal(entry, 'prompt')
+          })
+        }
+        if (useBtn) {
+          useBtn.addEventListener('click', (e) => {
+            e.stopPropagation()
+            notifyStudio({
+              type: 'code-motion:select-style',
+              styleId: entry.id,
+              styleName: entry.name,
+              global: entry.global,
+            })
+          })
+        }
+        if (mixBtn) {
+          mixBtn.addEventListener('click', (e) => {
+            e.stopPropagation()
+            notifyStudio({
+              type: 'code-motion:toggle-mix',
+              styleId: entry.id,
+              styleName: entry.name,
+              global: entry.global,
+            })
+          })
+        }
+        card.appendChild(body)
+        card.addEventListener('click', () => openModal(entry, 'prompt'))
+        grid.appendChild(card)
+        cards.push({ entry, example: ex, card, mixBtn, projectChipsEl, canvas: cv, ctx: cv.getContext('2d') })
+      })
+
+      function syncMixButtons() {
+        for (const item of cards) {
+          const on = mixedStyleIds.has(item.entry.id)
+          item.card.classList.toggle('in-mix', on)
+          if (item.mixBtn) {
+            item.mixBtn.classList.toggle('mixed', on)
+            item.mixBtn.textContent = on ? '✓ In Mix' : '+ Mix'
+          }
+        }
+        if (activeModalStyle && modalMixBtn) {
+          const on = mixedStyleIds.has(activeModalStyle.id)
+          modalMixBtn.classList.toggle('mixed', on)
+          modalMixBtn.textContent = on ? '✓ In Mix' : '+ Mix'
+        }
+      }
+
+      function syncProjectChips() {
+        for (const item of cards) {
+          renderProjectChips(item.projectChipsEl, item.entry.id)
+        }
+        if (activeModalStyle) {
+          renderModalPromptPanel(activeModalStyle)
+        }
+      }
+
+      function applyFilters() {
+        const q = query.trim().toLowerCase()
+        let shown = 0
+        for (const item of cards) {
+          const e = item.entry
+          const ex = item.example
+          const projIds = getProjectsFor(e.id).map((p) => `${p.id} ${p.title || ''}`).join(' ')
+          const famOk = activeFamily === 'All' || e.family === activeFamily
+          const qOk =
+            !q ||
+            [e.id, e.name, e.family, e.global, e.summary, e.prompt, ex.title, ex.hook, ex.prompt, projIds]
+              .join(' ')
+              .toLowerCase()
+              .includes(q)
+          const visible = famOk && qOk
+          item.card.style.display = visible ? '' : 'none'
+          item.visible = visible
+          if (visible) shown++
+        }
+        countPill.textContent = `${shown} / ${catalog.length} STYLES`
+      }
+
+      function setModalTab(tab) {
+        activeModalTab = tab
+        if (tabPromptBtn) tabPromptBtn.classList.toggle('active', tab === 'prompt')
+        if (tabSpecsBtn) tabSpecsBtn.classList.toggle('active', tab === 'specs')
+        if (modalPromptPanel) modalPromptPanel.style.display = tab === 'prompt' ? 'flex' : 'none'
+        if (modalSpecs) modalSpecs.style.display = tab === 'specs' ? 'grid' : 'none'
+      }
+
+      async function renderModalPromptPanel(entry) {
+        if (!modalPromptPanel) return
+        const ex = getExampleFor(entry)
+        const projects = getProjectsFor(entry.id)
+        const companionList = Array.isArray(ex.companions) ? ex.companions : []
+
+        modalPromptPanel.innerHTML = `
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <div>
+                <div class="modal-eyebrow">READY-TO-USE EXAMPLE PROMPT</div>
+                <div class="panel-card-title">${escapeHtml(ex.title)}</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="action-btn amber" id="copyExamplePromptBtn">Copy Example Prompt</button>
+                <button type="button" class="action-btn primary" id="draftExampleBtn" style="${isStudioEmbed ? '' : 'display:none'}">Draft This Example →</button>
+              </div>
+            </div>
+            <div style="font-size:11.5px; color:var(--ink-secondary)"><strong>0–3s Hook:</strong> ${escapeHtml(ex.hook)}</div>
+            <pre class="prompt-pre">${escapeHtml(ex.prompt)}</pre>
+          </div>
+
+          <div class="panel-card" id="modalWorkspaceExamplesCard" style="${projects.length > 0 ? '' : 'display:none'}">
+            <div class="panel-card-head">
+              <div class="panel-card-title">Workspace Video Examples (${projects.length})</div>
+              <span class="pill lime">${isStudioEmbed ? 'Click to open in Studio' : 'Real workspace builds'}</span>
+            </div>
+            <div class="project-chips" id="modalProjectChips"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-head">
+              <div>
+                <div class="modal-eyebrow">PROMPT TEMPLATE FILE</div>
+                <div class="panel-card-title">${escapeHtml(entry.prompt)}${companionList.length ? ` · + ${escapeHtml(companionList.join(', '))}` : ''}</div>
+              </div>
+              <button type="button" class="action-btn" id="copyTemplateBtn">Copy Full Template</button>
+            </div>
+            <pre class="prompt-pre" id="modalTemplateContent">Loading ${escapeHtml(entry.prompt)}...</pre>
+          </div>
+        `
+
+        const copyExampleBtn = modalPromptPanel.querySelector('#copyExamplePromptBtn')
+        if (copyExampleBtn) {
+          copyExampleBtn.addEventListener('click', () => copyText(ex.prompt, copyExampleBtn))
+        }
+
+        const draftBtn = modalPromptPanel.querySelector('#draftExampleBtn')
+        if (draftBtn) {
+          draftBtn.addEventListener('click', () => {
+            const picked = entry
+            closeModal()
+            notifyStudio({
+              type: 'code-motion:draft-example',
+              styleId: picked.id,
+              styleName: picked.name,
+              global: picked.global,
+              title: ex.title,
+              hook: ex.hook,
+              notes: `Prompt template: ${picked.prompt}\n\n${ex.prompt}`,
+            })
+          })
+        }
+
+        const modalChips = modalPromptPanel.querySelector('#modalProjectChips')
+        if (modalChips && projects.length > 0) {
+          projects.forEach((proj) => {
+            const btn = document.createElement('button')
+            btn.type = 'button'
+            btn.className = 'project-chip'
+            btn.textContent = `${proj.hasMp4 ? '▶ ' : '◆ '}${proj.id}${proj.title && proj.title !== proj.id ? ` · ${proj.title}` : ''}`
+            btn.addEventListener('click', () => {
+              if (isStudioEmbed) {
+                closeModal()
+                notifyStudio({ type: 'code-motion:open-project', projectId: proj.id })
+              }
+            })
+            modalChips.appendChild(btn)
+          })
+        }
+
+        const templatePre = modalPromptPanel.querySelector('#modalTemplateContent')
+        const copyTemplateBtn = modalPromptPanel.querySelector('#copyTemplateBtn')
+        const md = await loadPromptMarkdown(entry.prompt)
+        if (!activeModalStyle || activeModalStyle.id !== entry.id) return
+        if (md) {
+          if (templatePre) templatePre.textContent = md
+          if (copyTemplateBtn) {
+            copyTemplateBtn.addEventListener('click', () => copyText(md, copyTemplateBtn))
+          }
+        } else {
+          const fallbackText = `Template file: ${entry.prompt}\n\nOpen via Studio (http://127.0.0.1:4310/styles) to inspect and copy the full markdown template directly in the browser, or read ${entry.prompt} from the repository.`
+          if (templatePre) templatePre.textContent = fallbackText
+          if (copyTemplateBtn) {
+            copyTemplateBtn.addEventListener('click', () => copyText(ex.prompt, copyTemplateBtn))
+          }
+        }
+      }
+
+      function closeModal() {
+        activeModalStyle = null
+        modalBackdrop.classList.remove('open')
+        renderAll(simT)
+      }
+
+      function openModal(entry, initialTab = 'prompt') {
+        activeModalStyle = entry
+        if (modalFamily) modalFamily.textContent = `${entry.family} · ${entry.source}`
+        modalTitle.textContent = entry.name
+        modalGlobal.textContent = `window.${entry.global}`
+        if (modalPromptFile) modalPromptFile.textContent = entry.prompt
+        const apiKeys = window[entry.global] ? Object.keys(window[entry.global]).join(', ') : '(not loaded)'
+        modalSpecs.innerHTML = `
+          <div class="spec-box"><label>Engine File</label><code>examples/tutorial/${escapeHtml(entry.file)}</code></div>
+          <div class="spec-box"><label>Prompt Template</label><code>${escapeHtml(entry.prompt)}</code></div>
+          <div class="spec-box"><label>Fonts</label><code>${escapeHtml(entry.fonts.join(', '))}</code></div>
+          <div class="spec-box"><label>SOUND.kit Presets</label><code>${escapeHtml(entry.sounds.join(', '))}</code></div>
+          <div class="spec-box" style="grid-column: 1 / -1"><label>Exported API (window.${escapeHtml(entry.global)})</label><code>${escapeHtml(apiKeys)}</code></div>
+        `
+        setModalTab(initialTab)
+        modalBackdrop.classList.add('open')
+        syncMixButtons()
+        renderAll(simT)
+        void renderModalPromptPanel(entry)
+      }
+
+      if (tabPromptBtn) tabPromptBtn.addEventListener('click', () => setModalTab('prompt'))
+      if (tabSpecsBtn) tabSpecsBtn.addEventListener('click', () => setModalTab('specs'))
+
+      if (modalUseBtn) {
+        modalUseBtn.addEventListener('click', () => {
+          if (!activeModalStyle) return
+          const picked = activeModalStyle
+          closeModal()
+          notifyStudio({
+            type: 'code-motion:select-style',
+            styleId: picked.id,
+            styleName: picked.name,
+            global: picked.global,
+          })
+        })
+      }
+      if (modalMixBtn) {
+        modalMixBtn.addEventListener('click', () => {
+          if (!activeModalStyle) return
+          notifyStudio({
+            type: 'code-motion:toggle-mix',
+            styleId: activeModalStyle.id,
+            styleName: activeModalStyle.name,
+            global: activeModalStyle.global,
+          })
+        })
+      }
+      window.addEventListener('message', (event) => {
+        if (!isStudioEmbed || event.origin !== studioOrigin || event.source !== window.parent) return
+        const data = event.data
+        if (!data || typeof data !== 'object') return
+        if (data.type === 'code-motion:mix-state' && Array.isArray(data.styleIds)) {
+          mixedStyleIds.clear()
+          for (const id of data.styleIds) {
+            if (typeof id === 'string') mixedStyleIds.add(id)
+          }
+          syncMixButtons()
+        }
+        if (data.type === 'code-motion:projects-by-style' && data.projectsByStyle && typeof data.projectsByStyle === 'object') {
+          projectsByStyle = data.projectsByStyle
+          syncProjectChips()
+        }
+      })
+
+      closeModalBtn.addEventListener('click', closeModal)
+      modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal() })
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && activeModalStyle) closeModal() })
+      searchInput.addEventListener('input', (e) => { query = e.target.value; applyFilters() })
+      playBtn.addEventListener('click', () => { playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play' })
+      timeSlider.addEventListener('input', (e) => { playing = false; playBtn.textContent = 'Play'; simT = parseFloat(e.target.value); renderAll(simT) })
+
+      function renderOne(ctx, id, t) {
+        const W = ctx.canvas.width
+        const Hh = ctx.canvas.height
+        ctx.setTransform(1, 0, 0, 1, 0, 0)
+        ctx.globalAlpha = 1
+        ctx.globalCompositeOperation = 'source-over'
+        ctx.shadowBlur = 0
+        ctx.clearRect(0, 0, W, Hh)
+        const fn = DEMOS[id]
+        if (fn) {
+          try { fn(ctx, W, Hh, t) } catch (err) {
+            ctx.fillStyle = '#1f2937'; ctx.fillRect(0, 0, W, Hh)
+            ctx.fillStyle = '#f87171'; ctx.font = '600 14px monospace'; ctx.fillText(String(err), 16, 32)
+          }
+        }
+      }
+
+      function renderAll(t) {
+        timeSlider.value = (t % DURATION).toFixed(2)
+        timeLabel.textContent = `${(t % DURATION).toFixed(2)}s`
+        if (activeModalStyle) {
+          renderOne(modalCanvas.getContext('2d'), activeModalStyle.id, t)
+          return
+        }
+        for (const item of cards) {
+          if (item.visible) renderOne(item.ctx, item.entry.id, t)
+        }
+      }
+
+      let lastRender = 0
+      function tick(now) {
+        if (document.hidden) {
+          lastTs = now
+          requestAnimationFrame(tick)
+          return
+        }
+        const dt = Math.min(0.1, (now - lastTs) / 1000)
+        lastTs = now
+        if (playing) simT = (simT + dt) % DURATION
+        if (now - lastRender >= 33) {
+          renderAll(simT)
+          lastRender = now
+        }
+        requestAnimationFrame(tick)
+      }
+
+      applyFilters()
+      renderAll(simT)
+      requestAnimationFrame(tick)
+    })()
+  </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "defaults": {
+    "width": 1280,
+    "height": 720,
+    "fps": 60
+  },
+  "clips": [
+    {
+      "name": "globe-asia",
+      "format": "mp4",
+      "from": 0,
+      "duration": 7,
+      "scene": {
+        "camera": "globe",
+        "basemap": "satellite",
+        "effects": { "vignette": 0.4, "blur": 0.2 },
+        "highlights": [
+          {
+            "country": "China",
+            "style": "solid",
+            "color": "#d93829",
+            "label": "CHINA\n$18.9T",
+            "labelAnim": "rise"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fly-trio",
+      "format": "mp4",
+      "from": 7,
+      "duration": 7,
+      "scene": {
+        "camera": "fly",
+        "basemap": "satellite",
+        "effects": { "vignette": 0.35, "borders": true },
+        "highlights": [
+          {
+            "country": "Japan",
+            "style": "flag",
+            "capital": true,
+            "label": "JAPAN\n$4.2T",
+            "labelAnim": "pop"
+          },
+          {
+            "country": "South Korea",
+            "style": "flag",
+            "capital": true,
+            "label": "SOUTH KOREA\n$1.9T",
+            "labelAnim": "pop"
+          },
+          {
+            "country": "India",
+            "style": "flag",
+            "capital": true,
+            "label": "INDIA\n$3.8T",
+            "labelAnim": "pop"
+          }
+        ]
+      }
+    },
+    {
+      "name": "paper-india",
+      "format": "mp4",
+      "from": 14,
+      "duration": 5,
+      "scene": {
+        "camera": "zoom-in",
+        "basemap": "paper",
+        "effects": { "borders": true, "grid": true, "vignette": 0.3 },
+        "highlights": [
+          {
+            "country": "India",
+            "style": "solid",
+            "color": "#c85a17",
+            "capital": "Mumbai",
+            "label": "INDIA\n$3.8T GDP",
+            "labelFont": "serif",
+            "labelAnim": "spread"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gdp-choropleth",
+      "format": "mp4",
+      "from": 19,
+      "duration": 5,
+      "scene": {
+        "camera": "push-in",
+        "basemap": "satellite",
+        "effects": { "vignette": 0.4, "borders": true },
+        "data": {
+          "title": "2024 Nominal GDP (US$)",
+          "prefix": "$",
+          "unit": "T",
+          "scheme": "heat",
+          "labels": "both",
+          "values": {
+            "China": 18.9,
+            "Japan": 4.2,
+            "India": 3.8,
+            "South Korea": 1.9
+          }
+        }
+      }
+    }
+  ]
+}

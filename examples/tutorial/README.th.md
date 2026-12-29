@@ -1,80 +1,118 @@
-# ตัวอย่าง: วิดีโอสอนการใช้งาน code-motion
+# ตัวอย่างวิดีโอ (Example Video Compositions)
 
 [English](README.md) | [ไทย](README.th.md)
 
-วิดีโอสอนการใช้งานความยาว 34 วินาที (ภาษาไทย) เกี่ยวกับสกิล `/code-motion` สร้างขึ้นด้วยตัวสกิลเองในสไตล์ [Manga Page](https://www.futurepedia.io/resources/ai-style-atlas/view) โดยมี 2 ขนาด:
+โฟลเดอร์นี้รวบรวมตัวอย่างวิดีโอ Remotion ที่สร้างขึ้นด้วยสกิล `/code-motion`:
 
-| รหัส Composition      | ขนาด      | ผลลัพธ์                      |
-| ------------------- | --------- | ---------------------------- |
-| `tutorial`          | 1280×720  | `out/tutorial.mp4`           |
-| `tutorial-vertical` | 1080×1920 | `out/tutorial-vertical.mp4`  |
+| รหัส Composition | ชื่อเรื่อง / สไตล์ | ขนาดภาพ | ความยาว | เสียง / เสียงบรรยาย |
+|---|---|---|---|---|
+| `tutorial` | **วิดีโอสอนการใช้งานสกิล** (Manga Page) | 1280×720 (16:9) | 34.0 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงพากย์เสริม |
+| `tutorial-vertical` | **วิดีโอสอนการใช้งานสกิล** (แนวตั้ง) | 1080×1920 (9:16) | 34.0 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงพากย์เสริม |
+| `tutorial-square` | **วิดีโอสอนการใช้งานสกิล** (สี่เหลี่ยม 1:1) | 1080×1080 (1:1) | 34.0 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงพากย์เสริม |
+| `launch` | **เทรลเลอร์เปิดตัวผลิตภัณฑ์** (Popular Looks) | 1920×1080 (16:9) | 32.77 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงบรรยาย |
+| `launch-vertical` | **เทรลเลอร์เปิดตัวผลิตภัณฑ์** (แนวตั้ง) | 1080×1920 (9:16) | 32.77 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงบรรยาย |
+| `launch-square` | **เทรลเลอร์เปิดตัวผลิตภัณฑ์** (สี่เหลี่ยม 1:1) | 1080×1080 (1:1) | 32.77 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงบรรยาย |
+| `suez-story` | **The 193 KM Chokepoint** (Editorial Map) | 1280×720 (16:9) | 27.0 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงบรรยาย |
+| `suez-story-vertical` | **The 193 KM Chokepoint** (แนวตั้ง) | 1080×1920 (9:16) | 27.0 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงบรรยาย |
+| `suez-story-square` | **The 193 KM Chokepoint** (สี่เหลี่ยม 1:1) | 1080×1080 (1:1) | 27.0 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงบรรยาย |
+| `asia-gdp-map` | **Asia's $28.8T Engine** (Hybrid `mapcast` + Editorial Map) | 1280×720 (16:9) | 24.0 วินาที | เสียงเอฟเฟกต์สังเคราะห์ + เสียงบรรยาย + คลิป `mapcast` |
 
-## วิธีการเรนเดอร์
+---
 
-ไฟล์สไตล์ Manga Page เป็นลิขสิทธิ์ของ Futurepedia จึงไม่ได้รวมอยู่ใน Repository นี้ คุณต้องนำไฟล์ออกมาจากพรอมต์ก่อน:
+## ขั้นตอนการเรนเดอร์อย่างรวดเร็ว
 
-1. เปิด [AI Style Atlas](https://www.futurepedia.io/resources/ai-style-atlas/view) เลือก **Manga Page** จากนั้นคัดลอกพรอมต์และบันทึกไว้ที่ `prompts/manga-page.md`
-2. ติดตั้ง Dependencies และสกัดไฟล์สไตล์:
+### 1. ติดตั้ง Dependencies
+```bash
+bun install
+```
 
-   ```bash
-   bun install
-   bun run setup-style prompts/manga-page.md   # จะเขียนไฟล์ src/lib/harness.js, src/lib/sound.js, src/style/manga.js
-   ```
+### 2. สร้างเสียงบรรยาย คำบรรยาย เพลงประกอบ และคลิปแผนที่ (ไม่บังคับ)
+สำหรับวิดีโอที่มีเสียงพากย์ คำบรรยายตรงจังหวะคำ เพลงประกอบ หรือคลิป `mapcast`:
+```bash
+# เสียงพากย์ + คำบรรยาย Kinetic Captions JSON + .srt
+bun run voiceover-beats launch
 
-3. พรีวิวหรือสั่งเรนเดอร์:
+# หรือเสียงพากย์หลายตัวละคร / Edge / ElevenLabs / Paxa Labs
+bun run voiceover launch
+bun run voiceover launch --engine elevenlabs   # ใช้ ELEVENLABS_API_KEY
+bun run voiceover launch --engine paxa         # ใช้ PAXALABS_API_KEY
 
-   ```bash
-   bun run render tutorial --audio   # สร้างไฟล์เสียงสำหรับ Remotion Studio
-   bun run studio                    # เปิดที่ http://localhost:3000
-   bun run render tutorial           # out/tutorial.mp4
-   bun run render tutorial-vertical  # out/tutorial-vertical.mp4
-   ```
+# เพลงประกอบ BGM (auto: local ACE-Step -> HF ZeroGPU -> Lyria -> ElevenLabs -> procedural)
+bun run music launch
 
-`prompts/`, `src/lib/` และ `src/style/` ถูกระบุไว้ใน `.gitignore` ดังนั้นไฟล์สไตล์จะไม่ถูก Commit ลงใน Git
+# เรนเดอร์คลิปแผนที่ดาวเทียม/ลูกโลก 3 มิติสำหรับวิดีโอไฮบริด
+bun run mapcast asia-gdp-map
+```
 
-## โครงสร้างและการทำงาน
+### 3. เปิดดูใน Remotion Studio หรือ Code Motion Studio UI
+เลื่อนดูทีละเฟรมใน Remotion Studio หรือจัดการบอร์ดโปรเจกต์ รันงาน และดูสถิติผ่าน Code Motion Studio UI:
+```bash
+# เรนเดอร์เสียงสังเคราะห์สำหรับ Studio ก่อน
+bun run render tutorial --audio
 
-| เส้นทาง (Path)                        | รายละเอียด (What)                                                     |
-| ------------------------------------ | -------------------------------------------------------------------- |
-| `src/videos/tutorial/timing.js`      | เวลาเริ่มของแต่ละหน้าและการเปิดหน้า ใช้ร่วมกันทั้งภาพและเสียง |
-| `src/videos/tutorial/visuals.js`     | หน้ามังงะ 5 หน้า, เอฟเฟกต์เปิดหน้า, และการจัดวางช่องสำหรับขนาด 9:16       |
-| `src/videos/tutorial/score.js`       | เสียงเอฟเฟกต์ทั้งหมด สอดคล้องกับจังหวะเวลาของภาพพอดี                   |
-| `src/videos/tutorial/vertical.js`    | ลงทะเบียน `tutorial-vertical` ด้วย Canvas ขนาด 1080×1920              |
-| `scripts/render.ts`                  | เรนเดอร์ WAV ตามด้วย MP4 (หากใส่ออปชัน `--audio` จะสร้างเฉพาะ WAV)     |
-| `scripts/stills.ts`                  | บันทึกภาพนิ่ง PNG ตามเวลาที่กำหนด สำหรับสตอรี่บอร์ดและการตรวจสอบ       |
-| `scripts/voiceover.ts`               | สร้างเสียงบรรยายทีละจังหวะจาก `narration.json` เป็น `public/<id>-voice.mp3` |
-| `scripts/setup-style.ts`             | สกัดไฟล์สไตล์ของบุคคลที่สามออกจากไฟล์พรอมต์                          |
-| `public/fonts/`                      | ฟอนต์ในตัว (Self-hosted) และสัญญาอนุญาต OFL                           |
+# เปิด Remotion Studio ที่ http://localhost:3000
+bun run studio
 
-ฟอนต์ดั้งเดิมของสไตล์นี้ไม่มีตัวอักษรภาษาไทย ดังนั้นข้อความภาษาไทยจึงใช้ฟอนต์ Mali (สำหรับลายมือ) และ Kanit (สำหรับตัวหนา/พาดหัว)
+# เปิด Code Motion Studio UI ที่ http://127.0.0.1:4310
+bun run ui
+```
 
-## เสียงบรรยาย (ไม่บังคับ)
+### 4. เรนเดอร์เป็นไฟล์ MP4 และเวอร์ชันย่อย (Variants)
+ทุกการเรนเดอร์จะปรับความดังเสียงอัตโนมัติที่ `-14 LUFS` (`audio-polish.ts`; เพิ่ม `--loop` สำหรับวิดีโอลูปไร้รอยต่อ หรือ `--no-normalize` เพื่อข้าม):
+```bash
+# เรนเดอร์วิดีโอสอนการใช้งานหลัก
+bun run render tutorial                      # ผลลัพธ์: out/tutorial.mp4
+bun run render tutorial-vertical             # ผลลัพธ์: out/tutorial-vertical.mp4
+bun run render tutorial-square               # ผลลัพธ์: out/tutorial-square.mp4 (1:1)
 
-วิดีโอสอนใช้งานนี้ไม่มีเสียงบรรยาย แต่โครงสร้างรองรับแล้ว วิธีเพิ่มเสียงบรรยายให้วิดีโอ:
+# เรนเดอร์วิดีโอเปิดตัวผลิตภัณฑ์และแผนที่
+bun run render launch                        # ผลลัพธ์: out/launch.mp4
+bun run render suez-story --aspect 1:1       # ผลลัพธ์: out/suez-story-square.mp4
+bun run render asia-gdp-map                  # ผลลัพธ์: out/asia-gdp-map.mp4
 
-1. เขียน `src/videos/<id>/narration.json` หนึ่งรายการต่อหนึ่งจังหวะ แต่ละรายการเริ่มหลังตัดฉากเล็กน้อย:
+# เรนเดอร์หลาย Hook × หลายภาษา × หลายสัดส่วนพร้อมกัน
+bun run variants tutorial --aspects all
+```
 
-   ```json
-   {
-     "voice": "th-TH-PremwadeeNeural",
-     "duration": 34,
-     "beats": [
-       { "start": 0.5, "text": "..." },
-       { "start": 7.5, "text": "..." }
-     ],
-     "elevenlabs": { "voice": "<voice-id>", "model": "eleven_v3" }
-   }
-   ```
+### 5. ตรวจภาพนิ่ง สร้างภาพปก ตรวจสอบ และเผยแพร่
+```bash
+# ตรวจข้อความล้นขอบ Safe Area และทับซ้อนกับแคปชันอัตโนมัติ
+bun run lint-stills tutorial
 
-2. สร้างเสียง Edge TTS ใช้ฟรีไม่ต้องมีคีย์ หากตั้งค่า `ELEVENLABS_API_KEY` จะใช้ ElevenLabs แทน (ภาษาไทยต้องใช้ `eleven_v3` เพราะ `eleven_multilingual_v2` ไม่รองรับภาษาไทย) ต้องมี `ffmpeg`
+# สร้างภาพปก 16:9 YouTube และ 9:16 TikTok/Reels
+bun run thumbnail tutorial --variants
 
-   ```bash
-   bun run voiceover <id>
-   ELEVENLABS_API_KEY=your_key bun run voiceover <id>
-   ```
+# สกัดภาพนิ่งและรันชุดตรวจสอบเต็มรูปแบบ (tsc, tests, ฟอนต์, ภาพนิ่ง, เสียง)
+bun run stills tutorial 0 5 12 20 28 34
+bun run verify tutorial
 
-   สคริปต์จะหยุดพร้อมแจ้งข้อผิดพลาด หากบทบรรยายของจังหวะใดยาวเกินเข้าไปในจังหวะถัดไป
+# ส่งออกข้อมูลโซเชียล (.social.json + YouTube chapters) และพรีวิวการตั้งเวลาเผยแพร่
+bun run social tutorial
+bun run schedule tutorial --platform yt,ig,tt,x,li --schedule auto --dry-run
 
-3. เพิ่ม `voice: "<id>-voice.mp3"` ในการลงทะเบียนวิดีโอใน `visuals.js` แล้วเรนเดอร์
+# สร้างโปรเจกต์ใหม่อัตโนมัติ (explainer หรือ --format ad) หรือรัน Pipeline เต็มระบบ
+bun run generate --topic "Why GPS Needs Einstein's Relativity" --style flat-science
+bun run pipeline --check-env
+```
 
-แต่ละวิดีโอยังกำหนด `fps: 60` เพื่อการเคลื่อนไหวที่ลื่นกว่าได้ (ค่าเริ่มต้น 30) ตัวอย่างพรอมต์สำหรับสั่ง Agent ให้ทำวิดีโอพร้อมเสียงบรรยายอยู่ที่ [prompts/voiceover-video-prompts.md](../../prompts/voiceover-video-prompts.md)
+
+---
+
+## นโยบาย Git: ไฟล์ที่สร้างขึ้น vs โค้ดหลัก
+
+- **ไม่บันทึกลง Git โดยเด็ดขาด (กำหนดไว้ใน `.gitignore`):**
+  - `out/` และไฟล์ `*.mp4` ทั้งหมด (วิดีโอ ภาพปก ผล lint และ TikTok kits)
+  - `public/maps/` (คลิปและภาพนิ่งจาก `mapcast`)
+  - `public/*.wav` และ `*.wav` ทั้งหมด
+  - `public/*.mp3`, `*.mp3` และ `public/*-captions.json` ทั้งหมด
+  - ไฟล์ `.env`, `.youtube-token.json` และ `client_secrets.json`
+  - โฟลเดอร์ `.remotion/`
+- **บันทึกลง Git เสมอ (โค้ดหลักของสกิล):**
+  - `src/lib/` (`harness.js`, `sound.js`, `sfx.js`, `layout.js`, `adKit.js`, `world-atlas.js`, `map.js`, `clips.ts`, `aiPlatform.ts`, `brandOverlay.ts`, `creatorOverlay.ts`, `thumbnailOverlay.ts`)
+  - `src/style/` (เอนจินสไตล์ภาพ 19 สไตล์ + `registry.js`)
+  - `src/videos/` (ตัวอย่างมาตรฐานของ repo: `tutorial/`, `launch/`, `suez-story/`, `asia-gdp-map/`)
+  - `src/` โครงหลัก Remotion (`Root.tsx`, `VideoCanvas.tsx`, `KineticCaptions.tsx`, `ThumbnailCanvas.tsx`, `config.ts`)
+  - `scripts/` (เรนเดอร์, lint, เสียงพากย์, คำบรรยาย, เพลงประกอบ, ภาพปก, variants, generator, pipeline, `mapcast`, อัปโหลด 6 แพลตฟอร์ม และตรวจสอบ)
+  - `tests/` (ชุดทดสอบอัตโนมัติ)
+  - `public/fonts/` (ฟอนต์สัญญาอนุญาต OFL 13 ตระกูล)
+

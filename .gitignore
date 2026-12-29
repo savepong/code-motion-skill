@@ -1,6 +1,82 @@
-.DS_Store
+# Dependencies & System
 node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp
+*.log
 
+# Sensitive Credentials, OAuth Tokens & Local Studio Secrets
+.env
+*.env
+.env.*
+!.env.example
+*.token.json
+*-token.json
+*-token.*.json
+.youtube-token.json
+.youtube-token.*.json
+.tiktok-token.json
+.tiktok-token.*.json
+.gdrive-token.json
+.x-token.json
+.linkedin-token.json
+.facebook-token.json
+.instagram-token.json
+.meta-token.json
+.pipeline-state.json
+.studio-data.json
+.studio-data.json.*.tmp
+.studio-secrets.json
+.aipass-quota.json
+.youtube-uploads.json
+.youtube-uploads.json.*
+youtube-growth-log.json
+YOUTUBE-MONETIZATION-TRACKER.md
+client_secrets.json
+client_secret*.json
+*service-account*.json
+*.pem
+*.key
+reboost*.json
+.impeccable/hook.cache.json
 
-#Ignore vscode AI rules
+# Personal custom brand logos (keep built-in AI platform icons only)
+examples/tutorial/public/images/logos/*
+!examples/tutorial/public/images/logos/claude.png
+!examples/tutorial/public/images/logos/claude.svg
+!examples/tutorial/public/images/logos/codex.png
+!examples/tutorial/public/images/logos/cursor.png
+!examples/tutorial/public/images/logos/cursor.svg
+!examples/tutorial/public/images/logos/git.png
+!examples/tutorial/public/images/logos/git.svg
+!examples/tutorial/public/images/logos/openai.svg
+
+# Generated Media Assets (never commit rendered video, audio, or frames)
+out/
+*.mp4
+*.wav
+*.mp3
+*.webm
+*.mov
+*.png.temp
+public/maps/
+public/clips/
+.yt-thumbnails/
+.mapcast-cache.json
+.music-cache.json
+.remotion/
+
+# Ignore vscode AI rules
 .github/instructions/codacy.instructions.md
+
+# Third-party Style Atlas prompts: keep local, do not commit
+prompts/blueprint.md
+prompts/product-launch.md
+
+# Personal video projects (keep local, do not commit)
+projects/*
+!projects/README.md
+
+# Technical implementation docs (keep local, do not commit)
+tech-docs/

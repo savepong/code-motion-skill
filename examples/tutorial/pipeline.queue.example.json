@@ -1,0 +1,44 @@
+{
+  "defaults": {
+    "style": "tech-glow",
+    "lang": "en",
+    "aspect": "both",
+    "platforms": ["yt", "ig", "tt", "x", "li"],
+    "audience": "auto",
+    "scheduleAt": "auto",
+    "provider": "auto",
+    "series": "Tech Stories"
+  },
+  "items": [
+    {
+      "id": "gps-einstein-relativity",
+      "topic": "Why GPS Needs Einstein's Relativity",
+      "style": "flat-science",
+      "episode": 3,
+      "nextTitle": "How DNS Finds Any Website in 20ms",
+      "facts": [
+        "GPS satellites orbit 20,200 km above Earth where gravity is weaker, making their clocks tick 45 microseconds faster per day.",
+        "Orbital speed of 14,000 km/h slows satellite clocks by 7 microseconds per day due to special relativity.",
+        "Without the net 38-microsecond relativistic correction, GPS navigation would drift by over 11 kilometers every single day."
+      ],
+      "tags": ["gps", "einstein", "relativity", "physics", "engineering", "shorts"],
+      "pollQuestion": "Which relativity effect surprised you more? Comment A or B!",
+      "pollOptions": ["A: Gravity Speedup (+45us)", "B: Speed Slowdown (-7us)"],
+      "enabled": true
+    },
+    {
+      "id": "how-dns-works-20ms",
+      "topic": "How DNS Finds Any Website in 20ms",
+      "style": "wireframe",
+      "episode": 4,
+      "nextTitle": "Why Passwords Break in 1 Second",
+      "facts": [
+        "Every domain lookup starts at a local recursive resolver cache before touching the internet.",
+        "An uncached query hops Root, TLD, and Authoritative nameservers in under 20 milliseconds.",
+        "Anycast routing sends your packet to the nearest of hundreds of global root replicas automatically."
+      ],
+      "tags": ["dns", "networking", "internet", "devops", "coding", "shorts"],
+      "enabled": true
+    }
+  ]
+}

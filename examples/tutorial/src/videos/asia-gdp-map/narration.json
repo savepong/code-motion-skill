@@ -1,0 +1,29 @@
+{
+  "engine": "edge",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+0%",
+  "gap": 0.35,
+  "duration": 24,
+  "local": {
+    "model": "auto",
+    "voice": "am_michael"
+  },
+  "beats": [
+    {
+      "start": 0.3,
+      "text": "Four Asian economies together generate nearly twenty-nine trillion dollars every year."
+    },
+    {
+      "start": 7.2,
+      "text": "From Japan and South Korea, momentum sweeps west across India."
+    },
+    {
+      "start": 14.2,
+      "text": "India alone reached three point eight trillion dollars in 2024."
+    },
+    {
+      "start": 19.15,
+      "text": "Together, they rival the entire United States economy."
+    }
+  ]
+}

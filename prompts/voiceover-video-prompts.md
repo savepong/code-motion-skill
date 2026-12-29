@@ -13,11 +13,12 @@ code is written. Changing a sentence is free at that stage and slow afterwards.
 | ------------ | -------------------------------------------------------------- | -------------- |
 | Topic + goal | what it is about, who watches it, what they should remember     | Drives the beats |
 | Duration     | 15–30 s promo, 60–90 s explainer, 120 s mini-documentary        | Sets how many words fit (table below) |
-| Format       | 16:9 1920×1080 (YouTube, decks) · 9:16 1080×1920 (Reels, Shorts, TikTok) · both | Layout is designed per format |
-| FPS          | 30 (default, smaller files) · 60 (smooth motion, double render time) | Set per video |
-| Language     | English, Thai, …                                               | Picks the voice and the fonts |
-| Voice style  | gender, accent, tone (documentary, news, warm, casual)          | Picks the voice; see table below |
-| Visual style | an AI Style Atlas style name, or palette + mood                | The look |
+| Format       | 16:9 1920×1080 / 1280×720 (YouTube) · 9:16 1080×1920 (Reels, Shorts, TikTok) · 1:1 1080×1080 (Feed) · all | Responsive layout via `LAYOUT.viewport(W, H)` |
+| FPS          | 60 (default, smooth motion) · 30 (optional, smaller files)     | Set per video |
+| Language     | English, Thai, bilingual (EN + TH via `narration-<lang>.json`) | Picks the voice, captions locale, and fonts |
+| Voice style  | gender, accent, tone (documentary, news, warm, casual, multi-speaker cast) | Picks the voice; see table below |
+| Visual style | Any of the 19 built-in engines (`tech-glow`, `flat-science`, `wireframe`, `editorial-map`, `film-noir`, `voxel`, …) or AI Style Atlas prompt | The look |
+| Captions & Overlays | `KineticCaptions` (`captionTheme`), `series` badge/cliffhanger, `presenter` avatar, `engagementPrompts`, `ADKIT` for commercial ads | Boosts retention & CTR |
 | Sensitivity  | anything to handle with restraint                              | Keeps tone right |
 
 ### How many words fit
@@ -32,7 +33,7 @@ Narration must end before its scene does. At normal speed:
 | 90 s     | ~180 words                           | ~360 syllables          |
 | 120 s    | ~240 words                           | ~480 syllables          |
 
-`bun run voiceover <id>` refuses to finish if a beat runs long, so the agent will tell you.
+`bun run voiceover-beats <id>` (with word-timed `KineticCaptions` + `.srt`) and `bun run voiceover <id>` (also supports `--engine paxa` with `PAXALABS_API_KEY`, multi-speaker `cast`, and `effect`: `ghost`/`whisper`/`phone`/`echo`) refuse to finish if a beat runs long, so the agent will tell you.
 
 ### Voice styles
 
@@ -55,7 +56,7 @@ Narration must end before its scene does. At normal speed:
 - Audience and goal: [who watches it, what they should remember]
 - Duration: [e.g. 60] seconds
 - Format: [9:16 1080x1920 | 16:9 1920x1080 | both]
-- FPS: [30 | 60]
+- FPS: [60 | 30]
 - Language: [English | Thai | ...]
 - Voice: [style, gender, accent], e.g. [en-GB-RyanNeural]. Use ElevenLabs [model] if my key is set.
 - Visual style: [AI Style Atlas style name, or palette and mood]
@@ -149,6 +150,7 @@ have a choice, use the top model for the storyboard and build, and a cheaper one
 | Free, consistent, good enough for most | Edge TTS neural voices (default, no key)                 |
 | Most natural English and European languages | ElevenLabs `eleven_multilingual_v2`                 |
 | Most expressive delivery, or Thai      | ElevenLabs `eleven_v3` (listen to each clip; it varies more) |
+| Native Thai / Isan & multilingual casts | Paxa Labs (`--engine paxa`, `PAXALABS_API_KEY`)          |
 | Real-time / low latency               | Not needed: narration is generated once, before rendering |
 
 Edge TTS gives the same voice every run, which suits re-rendering. With ElevenLabs, set the voice

@@ -1,0 +1,43 @@
+{
+  "youtube": {
+    "title": "Asia's $28.8T Engine — Satellite Mapcast GDP Explainer",
+    "description": "Exploring Asia's $28.8 trillion combined GDP using satellite globe flyovers, paper foldouts, and choropleth data maps powered by mapcast and code-motion.\n\n#asia #gdp #maps #dataviz #codemotion",
+    "tags": ["asia gdp", "satellite map", "mapcast", "economics", "code-motion"],
+    "categoryId": "27",
+    "defaultLanguage": "en",
+    "privacyStatus": "private",
+    "containsSyntheticMedia": false,
+    "thumbnailTitle": "ASIA'S $28.8T ENGINE",
+    "thumbnailSubtitle": "IMF 2024 Satellite Mapcast",
+    "thumbnailBadge": "DATA MAP",
+    "thumbnailTheme": "editorial-gold",
+    "thumbnailAt": 4
+  },
+  "instagram": {
+    "caption": "Asia's $28.8T economic engine visualized with 3D satellite flyovers and choropleth data. #asia #economics #dataviz",
+    "thumbOffsetMs": 3000
+  },
+  "tiktok": {
+    "caption": "Asia's $28.8T GDP engine mapped from orbit! #asia #economics #maps",
+    "privacyLevel": "PUBLIC_TO_EVERYONE"
+  },
+  "facebook": {
+    "description": "Asia's $28.8T economic engine visualized via 3D satellite globe flyovers and IMF 2024 data. #asia #gdp #maps"
+  },
+  "x": {
+    "text": "Asia's $28.8T economic engine mapped from orbit using NASA Blue Marble + Natural Earth choropleth overlays in code-motion. #dataviz #maps"
+  },
+  "linkedin": {
+    "title": "Asia's $28.8T Engine — Satellite Mapcast",
+    "commentary": "Combining 3D satellite globe flyovers with deterministic Canvas 2D data cards to visualize Asia's $28.8T GDP. #dataviz #economics #codemotion",
+    "visibility": "PUBLIC"
+  },
+  "files": {
+    "landscapeVideo": "out/asia-gdp-map.mp4",
+    "verticalVideo": "out/asia-gdp-map-vertical.mp4",
+    "squareVideo": "out/asia-gdp-map-square.mp4",
+    "thumbnail": "out/asia-gdp-map-thumb.png",
+    "coverVertical": "out/asia-gdp-map-cover-vertical.png",
+    "srt": "out/asia-gdp-map.srt"
+  }
+}
