@@ -1720,6 +1720,7 @@ describe("brandOverlay & social footer", () => {
       height: 1920,
       brand: {
         copyrightOwner: "Ngao Isan Studio",
+        copyrightYear: "2026",
         socialHandle: "@ngaoisan",
       },
     })

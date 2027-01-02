@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- **Copyright overlay test in a new year (`examples/tutorial/tests/core.test.ts`)**: the `drawBrandOverlay` test now sets `copyrightYear` itself, so it no longer fails once the calendar leaves 2026.
 - **`.env` branding in renders (`examples/tutorial/scripts/brand-env.ts`)**: `render`, `stills`, `lint-stills` and `thumbnail` now pass an allowlist of branding settings to the rendered page, so the copyright watermark and social handles set in `.env` appear on videos. Secrets in `.env` are never passed.
 
 ## [0.7.13] - 2026-12-09
