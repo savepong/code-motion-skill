@@ -16,6 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Total Audience (top rail, Channel Hub, Performance summary) counts every YouTube channel once, de-duplicated by channel ID.
   - Per-profile handles via `REMOTION_YOUTUBE_<PROFILE>_HANDLE` / `_URL`; a signed-in channel with no known handle syncs as its token's own channel instead of a guessed `@<profile>`.
 
+### Changed
+
+- **README for first-time visitors (`README.md`, `README.th.md`, `docs/repository-guide.md`, `docs/repository-guide.th.md`, `docs/styles.md`)**: both READMEs now open with the demo video, the one-line install and prompts to copy, and say that the 31 style engines and example videos need a clone. The folder tree, git policy, capability list, render pipeline and commands moved to the repository guide, and the per-style engine table to `docs/styles.md`. Corrected the style count (31), Remotion version (4.0.549), font count (14 families) and example list (6), and marked `tech-docs/` and `prompts/blueprint.md` as not in the repo.
+
 ### Fixed
 
 - **`.env` branding in renders (`examples/tutorial/scripts/brand-env.ts`)**: `render`, `stills`, `lint-stills` and `thumbnail` now pass an allowlist of branding settings to the rendered page, so the copyright watermark and social handles set in `.env` appear on videos. Secrets in `.env` are never passed.
